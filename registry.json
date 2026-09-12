@@ -1,0 +1,951 @@
+{
+  "schema": "experience_lab.registry.v3",
+  "document_schema": "control/schema.json",
+  "budget_unit": "unicode_characters_including_whitespace",
+  "levels": {
+    "L0": "启动与指针",
+    "L1": "规则与领域导航",
+    "L2": "当前任务上下文",
+    "L3": "正文、完整设定与报告"
+  },
+  "authority_values": [
+    "experimental",
+    "provisional",
+    "reference",
+    "formal"
+  ],
+  "managed_assets": [
+    {
+      "path": "README.md",
+      "type": "control",
+      "owner": "workspace_entry",
+      "level": "L3",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "人类全局入口"
+    },
+    {
+      "path": "AGENTS.md",
+      "type": "control",
+      "owner": "collaboration",
+      "level": "L0",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "跨任务最小协作纪律"
+    },
+    {
+      "path": "registry.json",
+      "type": "machine_registry",
+      "owner": "workspace_registry",
+      "level": "L0",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "稳定控制面：固定资产、文件族、读组与域入口"
+    },
+    {
+      "path": "current.json",
+      "type": "machine_pointer",
+      "owner": "workspace_pointer",
+      "level": "L0",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "唯一当前指针"
+    },
+    {
+      "path": "sources.json",
+      "type": "source_record",
+      "owner": "provenance",
+      "level": "L3",
+      "authority": "reference",
+      "lifecycle": "retained",
+      "purpose": "只读来源记录"
+    },
+    {
+      "path": "core/index.md",
+      "type": "index",
+      "owner": "core_navigation",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "核心域导航"
+    },
+    {
+      "path": "canon/index.md",
+      "type": "index",
+      "owner": "canon_navigation",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "设定域导航"
+    },
+    {
+      "path": "design/index.md",
+      "type": "index",
+      "owner": "design_navigation",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "设计域导航"
+    },
+    {
+      "path": "work/index.md",
+      "type": "index",
+      "owner": "work_navigation",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "工作域导航"
+    },
+    {
+      "path": "book/index.md",
+      "type": "index",
+      "owner": "book_navigation",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "正式正文域导航"
+    },
+    {
+      "path": "book/catalog.json",
+      "type": "machine_catalog",
+      "owner": "book_catalog",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "正式章节稳定身份与顺序目录"
+    },
+    {
+      "path": "continuity/index.md",
+      "type": "index",
+      "owner": "continuity_navigation",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "连续性域导航"
+    },
+    {
+      "path": "control/index.md",
+      "type": "index",
+      "owner": "control_navigation",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "控制域导航"
+    },
+    {
+      "path": "control/document_contract.md",
+      "type": "control",
+      "owner": "document_policy",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "文档结构、命名与准入"
+    },
+    {
+      "path": "control/code_contract.md",
+      "type": "control",
+      "owner": "code_policy",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "代码目录、接口与错误契约"
+    },
+    {
+      "path": "control/schema.json",
+      "type": "machine_schema",
+      "owner": "document_schema",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "唯一机器结构契约"
+    },
+    {
+      "path": "control/protocol.md",
+      "type": "control",
+      "owner": "lab_protocol",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "最小生产协议"
+    },
+    {
+      "path": "control/pipeline.json",
+      "type": "machine_pipeline",
+      "owner": "pipeline_catalog",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "唯一生产阶段目录"
+    },
+    {
+      "path": "control/templates/index.md",
+      "type": "index",
+      "owner": "template_navigation",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "模板生成入口"
+    },
+    {
+      "path": "control/stages/index.md",
+      "type": "index",
+      "owner": "stage_navigation",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "阶段契约导航"
+    },
+    {
+      "path": "control/stages/task.md",
+      "type": "stage",
+      "owner": "task_stage",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "任务关契约"
+    },
+    {
+      "path": "experiments/index.md",
+      "type": "index",
+      "owner": "experiment_navigation",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "试验域导航"
+    },
+    {
+      "path": "experiments/reference/index.md",
+      "type": "index",
+      "owner": "experiment_reference_navigation",
+      "level": "L2",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "试验参考导航"
+    },
+    {
+      "path": "experiments/E01/index.md",
+      "type": "index",
+      "owner": "E01_navigation",
+      "level": "L2",
+      "authority": "reference",
+      "lifecycle": "accepted",
+      "purpose": "E01 文件集局部入口"
+    },
+    {
+      "path": "runtime/cli.py",
+      "type": "runtime",
+      "owner": "runtime_cli",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "卫生检查、信号装箱、关卡核验与拒绝式 apply"
+    },
+    {
+      "path": "runtime/contract_schema.py",
+      "type": "runtime",
+      "owner": "contract_parser",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "被运行时入口调用的严格契约解析模块"
+    },
+    {
+      "path": "runtime/pipeline.py",
+      "type": "runtime",
+      "owner": "pipeline_kernel",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "阶段目录、信号装配与 apply 拒绝路径"
+    },
+    {
+      "path": "runtime/tests/test_runtime.py",
+      "type": "test",
+      "owner": "runtime_tests",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "运行时隔离契约测试"
+    },
+    {
+      "path": "core/assets.json",
+      "type": "machine_domain_catalog",
+      "owner": "core_asset_catalog",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "core 域实例登记与有界分片入口"
+    },
+    {
+      "path": "canon/assets.json",
+      "type": "machine_domain_catalog",
+      "owner": "canon_asset_catalog",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "canon 域实例登记与有界分片入口"
+    },
+    {
+      "path": "design/assets.json",
+      "type": "machine_domain_catalog",
+      "owner": "design_asset_catalog",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "design 域实例登记与有界分片入口"
+    },
+    {
+      "path": "work/assets.json",
+      "type": "machine_domain_catalog",
+      "owner": "work_asset_catalog",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "work 域实例登记与有界分片入口"
+    },
+    {
+      "path": "book/assets.json",
+      "type": "machine_domain_catalog",
+      "owner": "book_asset_catalog",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "book 域实例登记与有界分片入口"
+    },
+    {
+      "path": "continuity/assets.json",
+      "type": "machine_domain_catalog",
+      "owner": "continuity_asset_catalog",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "continuity 域实例登记与有界分片入口"
+    },
+    {
+      "path": "experiments/assets.json",
+      "type": "machine_domain_catalog",
+      "owner": "experiments_asset_catalog",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "experiments 域实例登记与有界分片入口"
+    },
+    {
+      "path": "runtime/durable.py",
+      "type": "runtime",
+      "owner": "durable_store",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "原子写入、锁与快照原语"
+    },
+    {
+      "path": "runtime/catalogs.py",
+      "type": "runtime",
+      "owner": "domain_resolver",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "分域登记解析与实例追加"
+    },
+    {
+      "path": "runtime/hygiene.py",
+      "type": "runtime",
+      "owner": "hygiene_validation",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "只读文档代码身份校验与内存生成"
+    },
+    {
+      "path": "runtime/task_run.py",
+      "type": "runtime",
+      "owner": "task_gate",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "兼容任务关：prepare、gate 与 apply"
+    },
+    {
+      "path": "control/production_flow.md",
+      "type": "control",
+      "owner": "production_flow",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "整单元生产与长线接续"
+    },
+    {
+      "path": "control/stages/unit_design.md",
+      "type": "stage",
+      "owner": "unit_design_stage",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "unit_design 阶段职责与门禁"
+    },
+    {
+      "path": "control/stages/write.md",
+      "type": "stage",
+      "owner": "write_stage",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "write 阶段职责与门禁"
+    },
+    {
+      "path": "control/stages/review.md",
+      "type": "stage",
+      "owner": "review_stage",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "review 阶段职责与门禁"
+    },
+    {
+      "path": "control/stages/accept.md",
+      "type": "stage",
+      "owner": "accept_stage",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "accept 阶段职责与门禁"
+    },
+    {
+      "path": "runtime/story_pipeline.py",
+      "type": "runtime",
+      "owner": "story_pipeline",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "单元编译器：计划、批次读包与 checkpoint"
+    },
+    {
+      "path": "runtime/story_run.py",
+      "type": "runtime",
+      "owner": "story_run",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "授权门面：按 current 调度单元操作与写集"
+    },
+    {
+      "path": "runtime/publication.py",
+      "type": "runtime",
+      "owner": "publication",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "publication 有界生产服务"
+    },
+    {
+      "path": "runtime/git_run.py",
+      "type": "runtime",
+      "owner": "git_run",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "分类 git 提交与骨架分支副本；不写 current、不改 config、不 push"
+    },
+    {
+      "path": "runtime/tests/test_story_pipeline.py",
+      "type": "test",
+      "owner": "test_story_pipeline",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "test_story_pipeline 隔离回归"
+    },
+    {
+      "path": "runtime/tests/test_story_run.py",
+      "type": "test",
+      "owner": "test_story_run",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "test_story_run 隔离回归"
+    },
+    {
+      "path": "runtime/tests/test_publication.py",
+      "type": "test",
+      "owner": "test_publication",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "test_publication 隔离回归"
+    },
+    {
+      "path": "runtime/tests/test_git_run.py",
+      "type": "test",
+      "owner": "test_git_run",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "test_git_run 隔离回归"
+    },
+    {
+      "path": "control/runtime_interface.md",
+      "type": "control",
+      "owner": "runtime_interface",
+      "level": "L1",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "父会话运行操作与自然对话映射"
+    }
+  ],
+  "families": [
+    {
+      "id": "core.promise",
+      "path_pattern": "core/promise.md",
+      "type": "core",
+      "owner_role": "core_steward",
+      "level": "L1",
+      "initialization_condition": "核心阅读承诺经明确批准",
+      "purpose": "核心阅读承诺",
+      "index": "core/index.md",
+      "catalog": "core"
+    },
+    {
+      "id": "core.invariants",
+      "path_pattern": "core/invariants.md",
+      "type": "core",
+      "owner_role": "core_steward",
+      "level": "L1",
+      "initialization_condition": "核心不变量经明确批准",
+      "purpose": "核心不变量",
+      "index": "core/index.md",
+      "catalog": "core"
+    },
+    {
+      "id": "canon.world.setting",
+      "path_pattern": "canon/world.md",
+      "type": "setting",
+      "owner_role": "canon_steward",
+      "level": "L3",
+      "initialization_condition": "世界设定经明确批准",
+      "purpose": "世界设定",
+      "index": "canon/index.md",
+      "catalog": "canon"
+    },
+    {
+      "id": "canon.arts.setting",
+      "path_pattern": "canon/arts.md",
+      "type": "setting",
+      "owner_role": "canon_steward",
+      "level": "L3",
+      "initialization_condition": "体系设定经明确批准",
+      "purpose": "术法或机制设定",
+      "index": "canon/index.md",
+      "catalog": "canon"
+    },
+    {
+      "id": "canon.characters.character",
+      "path_pattern": "canon/characters/{slug}.md",
+      "type": "character",
+      "owner_role": "canon_steward",
+      "level": "L3",
+      "initialization_condition": "人物设定经明确批准",
+      "purpose": "人物设定",
+      "index": "canon/index.md",
+      "catalog": "canon"
+    },
+    {
+      "id": "design.route",
+      "path_pattern": "design/route.md",
+      "type": "route",
+      "owner_role": "design_steward",
+      "level": "L2",
+      "initialization_condition": "长线设计经明确批准",
+      "purpose": "长线设计",
+      "index": "design/index.md",
+      "catalog": "design"
+    },
+    {
+      "id": "design.units.unit",
+      "path_pattern": "design/units/{slug}.md",
+      "type": "unit",
+      "owner_role": "design_steward",
+      "level": "L2",
+      "initialization_condition": "单元设计经明确批准",
+      "purpose": "单元设计",
+      "index": "design/index.md",
+      "catalog": "design"
+    },
+    {
+      "id": "work.unit.task",
+      "path_pattern": "work/units/{unit_id}/task.md",
+      "type": "task",
+      "owner_role": "work_coordinator",
+      "level": "L2",
+      "initialization_condition": "受授权工作单元已建立",
+      "purpose": "单元任务",
+      "index": "work/index.md",
+      "catalog": "work"
+    },
+    {
+      "id": "work.unit.candidate",
+      "path_pattern": "work/units/{unit_id}/drafts/{chapter_id}.md",
+      "type": "candidate",
+      "owner_role": "author",
+      "level": "L3",
+      "initialization_condition": "受授权任务已存在",
+      "purpose": "单元候选稿",
+      "index": "work/index.md",
+      "catalog": "work"
+    },
+    {
+      "id": "work.unit.review",
+      "path_pattern": "work/units/{unit_id}/review.md",
+      "type": "review",
+      "owner_role": "independent_reviewer",
+      "level": "L3",
+      "initialization_condition": "待审候选与独立审阅者已指定",
+      "purpose": "单元独立评审",
+      "index": "work/index.md",
+      "catalog": "work"
+    },
+    {
+      "id": "book.chapter.prose",
+      "path_pattern": "book/chapters/{chapter_id}.md",
+      "type": "prose",
+      "owner_role": "promotion_signer",
+      "level": "L3",
+      "initialization_condition": "catalog 已分配稳定身份和顺序且候选已明确接受",
+      "purpose": "正式章节",
+      "index": "book/index.md",
+      "catalog": "book"
+    },
+    {
+      "id": "continuity.record",
+      "path_pattern": "continuity/{record_id}.md",
+      "type": "continuity",
+      "owner_role": "continuity_steward",
+      "level": "L3",
+      "initialization_condition": "正式正文锚、当前变化和消费者或退出条件已知",
+      "purpose": "连续性记录",
+      "index": "continuity/index.md",
+      "catalog": "continuity"
+    },
+    {
+      "id": "control.stages.stage",
+      "path_pattern": "control/stages/{slug}.md",
+      "type": "stage",
+      "owner_role": "pipeline_steward",
+      "level": "L1",
+      "initialization_condition": "阶段契约经明确批准",
+      "purpose": "生产阶段契约",
+      "index": "control/stages/index.md"
+    },
+    {
+      "id": "design.volumes.volume",
+      "path_pattern": "design/volumes/{slug}.md",
+      "type": "volume",
+      "owner_role": "design_steward",
+      "level": "L2",
+      "initialization_condition": "长线已批准且本卷目标已明确",
+      "purpose": "卷纲",
+      "index": "design/index.md",
+      "catalog": "design"
+    },
+    {
+      "id": "work.unit.plan",
+      "path_pattern": "work/units/{unit_id}/plan.json",
+      "type": "machine_process",
+      "owner_role": "parent_coordinator",
+      "level": "L2",
+      "initialization_condition": "父会话有明确授权与精确来源",
+      "purpose": "单元写作计划",
+      "index": "work/index.md",
+      "catalog": "work"
+    },
+    {
+      "id": "work.unit.actors",
+      "path_pattern": "work/units/{unit_id}/actors.json",
+      "type": "machine_process",
+      "owner_role": "parent_coordinator",
+      "level": "L2",
+      "initialization_condition": "父会话有明确授权与精确来源",
+      "purpose": "单元角色实例声明",
+      "index": "work/index.md",
+      "catalog": "work"
+    },
+    {
+      "id": "continuity.snapshot",
+      "path_pattern": "continuity/units/{unit_id}.json",
+      "type": "machine_process",
+      "owner_role": "parent_coordinator",
+      "level": "L2",
+      "initialization_condition": "父会话有明确授权与精确来源",
+      "purpose": "单元正式连续性快照",
+      "index": "continuity/index.md",
+      "catalog": "continuity"
+    }
+  ],
+  "read_groups": {
+    "bootstrap": {
+      "members": [
+        "AGENTS.md",
+        "current.json"
+      ],
+      "control_max_chars": 2500
+    },
+    "structure_review": {
+      "members": [
+        "README.md",
+        "control/index.md",
+        "control/document_contract.md",
+        "control/protocol.md"
+      ],
+      "control_max_chars": 7500
+    },
+    "stage_task": {
+      "members": [
+        "control/stages/task.md",
+        "control/pipeline.json",
+        "control/protocol.md",
+        "current.json"
+      ],
+      "control_max_chars": 5000
+    },
+    "E01_context": {
+      "members": [
+        "experiments/reference/index.md",
+        "experiments/reference/direction.md",
+        "experiments/reference/anchors.md",
+        "experiments/E01/index.md",
+        "experiments/E01/task.md",
+        "experiments/E01/review.md",
+        "experiments/E01/01_bridge.md",
+        "experiments/E01/02_afternoon.md"
+      ],
+      "control_max_chars": 10000
+    },
+    "E01_cold_read": {
+      "members": [
+        "experiments/E01/01_bridge.md",
+        "experiments/E01/02_afternoon.md"
+      ],
+      "control_max_chars": 0
+    },
+    "production_review": {
+      "members": [
+        "control/production_flow.md",
+        "control/stages/unit_design.md",
+        "control/stages/write.md",
+        "control/stages/review.md",
+        "control/stages/accept.md",
+        "control/runtime_interface.md"
+      ],
+      "control_max_chars": 10000
+    }
+  },
+  "executables": [
+    {
+      "path": "runtime/cli.py",
+      "capability": "卫生检查、模板、任务关、整单元生产与分类 git 提交",
+      "consumers": [
+        "父会话",
+        "维护者"
+      ],
+      "inputs": [
+        "registry.json",
+        "control/schema.json",
+        "control/pipeline.json",
+        "current.json",
+        "受管文件"
+      ],
+      "outputs": [
+        "结构化诊断",
+        "角色有界读包",
+        "模板",
+        "过程与正式收录结果",
+        "分类 git 提交与分支副本"
+      ],
+      "write_set": [
+        "登记索引生成区",
+        "schema定义的过程记录",
+        "明确接受的正式章节、章序目录与连续性；不写current",
+        "本仓库 git 索引与提交；不改 git config、不 push"
+      ],
+      "tests": [
+        "runtime/tests/test_runtime.py",
+        "runtime/tests/test_story_run.py",
+        "runtime/tests/test_publication.py",
+        "runtime/tests/test_story_pipeline.py",
+        "runtime/tests/test_git_run.py"
+      ]
+    },
+    {
+      "path": "runtime/tests/test_runtime.py",
+      "capability": "隔离环境中的契约回归测试",
+      "consumers": [
+        "维护者"
+      ],
+      "inputs": [
+        "当前工作空间副本"
+      ],
+      "outputs": [
+        "测试结果"
+      ],
+      "write_set": [
+        "自动清理的临时测试目录"
+      ],
+      "tests": [
+        "runtime/tests/test_runtime.py"
+      ]
+    },
+    {
+      "path": "runtime/tests/test_story_pipeline.py",
+      "capability": "隔离测试运行时",
+      "consumers": [
+        "维护者"
+      ],
+      "inputs": [
+        "临时工作空间"
+      ],
+      "outputs": [
+        "测试结果"
+      ],
+      "write_set": [
+        "自动清理的临时目录"
+      ],
+      "tests": [
+        "runtime/tests/test_story_pipeline.py"
+      ]
+    },
+    {
+      "path": "runtime/tests/test_story_run.py",
+      "capability": "隔离测试运行时",
+      "consumers": [
+        "维护者"
+      ],
+      "inputs": [
+        "临时工作空间"
+      ],
+      "outputs": [
+        "测试结果"
+      ],
+      "write_set": [
+        "自动清理的临时目录"
+      ],
+      "tests": [
+        "runtime/tests/test_story_run.py"
+      ]
+    },
+    {
+      "path": "runtime/tests/test_publication.py",
+      "capability": "隔离测试运行时",
+      "consumers": [
+        "维护者"
+      ],
+      "inputs": [
+        "临时工作空间"
+      ],
+      "outputs": [
+        "测试结果"
+      ],
+      "write_set": [
+        "自动清理的临时目录"
+      ],
+      "tests": [
+        "runtime/tests/test_publication.py"
+      ]
+    },
+    {
+      "path": "runtime/tests/test_git_run.py",
+      "capability": "隔离测试运行时",
+      "consumers": [
+        "维护者"
+      ],
+      "inputs": [
+        "临时工作空间"
+      ],
+      "outputs": [
+        "测试结果"
+      ],
+      "write_set": [
+        "自动清理的临时目录"
+      ],
+      "tests": [
+        "runtime/tests/test_git_run.py"
+      ]
+    }
+  ],
+  "indexes": [
+    {
+      "path": "core/index.md",
+      "directory": "core",
+      "children": []
+    },
+    {
+      "path": "canon/index.md",
+      "directory": "canon",
+      "children": []
+    },
+    {
+      "path": "design/index.md",
+      "directory": "design",
+      "children": []
+    },
+    {
+      "path": "work/index.md",
+      "directory": "work",
+      "children": []
+    },
+    {
+      "path": "book/index.md",
+      "directory": "book",
+      "children": []
+    },
+    {
+      "path": "continuity/index.md",
+      "directory": "continuity",
+      "children": []
+    },
+    {
+      "path": "control/index.md",
+      "directory": "control",
+      "children": [
+        "control/templates/index.md",
+        "control/stages/index.md"
+      ]
+    },
+    {
+      "path": "control/templates/index.md",
+      "directory": "control/templates",
+      "children": []
+    },
+    {
+      "path": "control/stages/index.md",
+      "directory": "control/stages",
+      "children": []
+    },
+    {
+      "path": "experiments/index.md",
+      "directory": "experiments",
+      "children": [
+        "experiments/E01/index.md",
+        "experiments/reference/index.md"
+      ]
+    },
+    {
+      "path": "experiments/reference/index.md",
+      "directory": "experiments/reference",
+      "children": []
+    },
+    {
+      "path": "experiments/E01/index.md",
+      "directory": "experiments/E01",
+      "children": []
+    }
+  ],
+  "catalogs": {
+    "core": "core/assets.json",
+    "canon": "canon/assets.json",
+    "design": "design/assets.json",
+    "work": "work/assets.json",
+    "book": "book/assets.json",
+    "continuity": "continuity/assets.json",
+    "experiments": "experiments/assets.json"
+  }
+}

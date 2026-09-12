@@ -1,0 +1,50 @@
+{
+  "schema": "experience_lab.pipeline.v1",
+  "stages": [
+    {
+      "id": "task",
+      "role": "work_coordinator",
+      "contract": "control/stages/task.md",
+      "content_type": "task",
+      "write_family": "work.unit.task",
+      "entry_family": "design.units.unit",
+      "next": "none"
+    },
+    {
+      "id": "unit_design",
+      "role": "design_steward",
+      "contract": "control/stages/unit_design.md",
+      "content_type": "unit",
+      "write_family": "design.units.unit",
+      "entry_family": "design.volumes.volume",
+      "next": "write"
+    },
+    {
+      "id": "write",
+      "role": "author",
+      "contract": "control/stages/write.md",
+      "content_type": "candidate",
+      "write_family": "work.unit.candidate",
+      "entry_family": "design.units.unit",
+      "next": "review"
+    },
+    {
+      "id": "review",
+      "role": "independent_reviewer",
+      "contract": "control/stages/review.md",
+      "content_type": "review",
+      "write_family": "work.unit.review",
+      "entry_family": "work.unit.candidate",
+      "next": "accept"
+    },
+    {
+      "id": "accept",
+      "role": "parent_coordinator",
+      "contract": "control/stages/accept.md",
+      "content_type": "prose",
+      "write_family": "book.chapter.prose",
+      "entry_family": "work.unit.review",
+      "next": "none"
+    }
+  ]
+}

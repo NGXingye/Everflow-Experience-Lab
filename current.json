@@ -1,0 +1,13 @@
+{
+  "schema": "experience_lab.current.v2",
+  "updated": "2026-09-12",
+  "task": "content_pipeline_ready",
+  "step": "user_review",
+  "status": "awaiting_user_review",
+  "entry": "control/production_flow.md",
+  "read_group": "production_review",
+  "blocker": null,
+  "next_action": "Git 主干 main 用于后续生产，framework 为骨架副本；下一步内容仍是旧资产盘点与新版本核心设定裁定，不自动写作",
+  "stage": "control",
+  "unit_id": "none"
+}

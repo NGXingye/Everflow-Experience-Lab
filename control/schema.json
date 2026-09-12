@@ -1,0 +1,803 @@
+{
+  "schema": "experience_lab.document_schema.v2",
+  "markdown": {
+    "header": {
+      "order": [
+        "version_level",
+        "updated",
+        "status"
+      ],
+      "required": [
+        "version_level",
+        "updated",
+        "status"
+      ],
+      "optional": [],
+      "types": {
+        "version_level": "version_level",
+        "updated": "date",
+        "status": "status"
+      },
+      "labels": {
+        "version_level": "版本",
+        "updated": "更新",
+        "status": "状态"
+      },
+      "level_pattern": "L[0-3]",
+      "status_values": [
+        "active",
+        "draft",
+        "accepted",
+        "accepted_by_user",
+        "accepted_sample",
+        "skeleton",
+        "skeleton_ready",
+        "retained",
+        "retained_reference"
+      ]
+    },
+    "heading": {
+      "one_h1": true,
+      "blank_after_heading": true,
+      "ignore_fenced_code": true
+    }
+  },
+  "types": {
+    "control": {
+      "markdown": true,
+      "max_chars": 2200,
+      "default_level": "L1",
+      "template_title": "控制文档",
+      "headings": {
+        "h2_min": 1,
+        "h2_max": 5,
+        "h3_max": 3,
+        "max_depth": 3
+      }
+    },
+    "index": {
+      "markdown": true,
+      "max_chars": 1300,
+      "default_level": "L1",
+      "template_title": "索引",
+      "headings": {
+        "h2_min": 1,
+        "h2_max": 3,
+        "h3_max": 1,
+        "max_depth": 3
+      }
+    },
+    "stage": {
+      "markdown": true,
+      "max_chars": 2200,
+      "default_level": "L1",
+      "template_title": "阶段契约",
+      "headings": {
+        "h2_min": 5,
+        "h2_max": 5,
+        "h3_max": 0,
+        "max_depth": 2,
+        "required_h2": [
+          "职责与禁止项",
+          "进入条件",
+          "本包",
+          "完成与推进",
+          "违规与返修"
+        ]
+      }
+    },
+    "task": {
+      "markdown": true,
+      "max_chars": 1800,
+      "default_level": "L2",
+      "template_title": "任务",
+      "headings": {
+        "h2_min": 3,
+        "h2_max": 5,
+        "h3_max": 2,
+        "max_depth": 3,
+        "required_h2": [
+          "目标",
+          "输入与输出",
+          "完成条件"
+        ]
+      }
+    },
+    "review": {
+      "markdown": true,
+      "max_chars": 2400,
+      "default_level": "L3",
+      "template_title": "评审",
+      "headings": {
+        "h2_min": 3,
+        "h2_max": 5,
+        "h3_max": 2,
+        "max_depth": 3,
+        "required_h2": [
+          "结论",
+          "依据",
+          "待处理"
+        ]
+      }
+    },
+    "prose": {
+      "markdown": true,
+      "max_chars": 12000,
+      "default_level": "L3",
+      "template_title": "正文",
+      "headings": {
+        "h2_min": 0,
+        "h2_max": 3,
+        "h3_max": 2,
+        "max_depth": 3
+      }
+    },
+    "core": {
+      "markdown": true,
+      "max_chars": 1500,
+      "default_level": "L1",
+      "template_title": "核心约束",
+      "headings": {
+        "h2_min": 2,
+        "h2_max": 4,
+        "h3_max": 2,
+        "max_depth": 3,
+        "required_h2": [
+          "范围",
+          "内容"
+        ]
+      }
+    },
+    "setting": {
+      "markdown": true,
+      "max_chars": 6000,
+      "default_level": "L3",
+      "template_title": "设定",
+      "headings": {
+        "h2_min": 2,
+        "h2_max": 6,
+        "h3_max": 4,
+        "max_depth": 3,
+        "required_h2": [
+          "范围",
+          "内容"
+        ]
+      }
+    },
+    "character": {
+      "markdown": true,
+      "max_chars": 5000,
+      "default_level": "L3",
+      "template_title": "人物",
+      "headings": {
+        "h2_min": 2,
+        "h2_max": 6,
+        "h3_max": 4,
+        "max_depth": 3,
+        "required_h2": [
+          "身份",
+          "要点"
+        ]
+      }
+    },
+    "route": {
+      "markdown": true,
+      "max_chars": 7000,
+      "default_level": "L2",
+      "template_title": "长线设计",
+      "slot_prompts": {
+        "阅读承诺与展开": "写出核心阅读承诺，以及它如何在各卷持续展开；近期给足，远期只标方向，不写成逐章硬排程。",
+        "欲望矛盾与关系": "写出主角长期欲望、主要矛盾，以及关键关系将如何变化；这些变化须能推动各卷，而不是旁观说明。",
+        "世界进入生活": "说明世界、能力和文化机制怎样逐步进入人物生活；拿掉这些机制后生活应变样，禁止只列设定名词。",
+        "各卷因果": "按卷写出主要变化及前后因果；标明各卷承接什么、改变什么，不要求每卷固定对抗或反转。",
+        "方向与弹性": "区分必须保持的方向与可调整的远期空间；已锁定的约束写清楚，未裁定的远期不要提前锁死。"
+      },
+      "human_acceptance": {
+        "想读": "能看出长期为何值得跟下去，而不是一份设定目录。",
+        "能开卷": "近期足够开始第一卷设计，远期尚未锁成逐章表。",
+        "人物成立": "长期欲望、主要矛盾与关系变化足以推动各卷。",
+        "有弹性": "方向约束清楚，未把远期写成硬排程。"
+      },
+      "headings": {
+        "h2_min": 5,
+        "h2_max": 5,
+        "h3_max": 4,
+        "max_depth": 3,
+        "required_h2": [
+          "阅读承诺与展开",
+          "欲望矛盾与关系",
+          "世界进入生活",
+          "各卷因果",
+          "方向与弹性"
+        ]
+      }
+    },
+    "unit": {
+      "markdown": true,
+      "max_chars": 5000,
+      "default_level": "L2",
+      "template_title": "单元设计",
+      "slot_prompts": {
+        "目标": "明确读者将亲历的独特体验、人物此刻的欲望、这段经历对长线的持续作用；不能只写展示设定或推进剧情。羡慕人物的生活是总体方向，不要求本段轻松，也不强制对抗。",
+        "边界": "说明从卷纲和上一单元承接的处境、关系及未完成事项，具体开场、主要体验兑现时的结束变化、刻意留给后文的问题。单元以完整经历为界，不以章数或写作批次为界。",
+        "人物与机制": "只选影响本段行动的人物和机制：欲望与分歧、各自所知、独特机会与限制或代价、利用或误解机制的选择。拿掉文化、术法、鬼神或时空机制后，行动和体验应明显不同；不要求全部体系出场，不设反转或机制配额。",
+        "事件链与章节展开": "作为设计主体给足展开：主要事件依次说明发生原因、人物行动、具体经历、结果及下一事件的因果；再说明各章接入状态、主要场景与行动、读者体验、人物或关系或认知或处境的变化、续读动力。关键因果和选择须确定，允许事件跨章与安静相处，不强制每章闭环，不预写全部对白和细动作。明确哪些细节可发挥；关键输入缺失须退回，不伪装成自由发挥。",
+        "批次与接续": "指出适合连续写作的章节组合、自然停笔处，以及必须接住的情绪、动作、关系变化和未完成场面。技术分批不要求剧情结算或重新开场；章目 ID、批次编号、路径、哈希归计划 JSON，不在此维护第二控制表。",
+        "交付与伏笔": "区分已经计划兑现的体验与承诺、人物和关系的持续变化、所得或所失及后果、留待后文的疑问承诺隐患。说明这段经历怎样改变后续生活；此处只是预期，正式连续性以最终接受正文为准，不自动成为 canon。"
+      },
+      "human_acceptance": {
+        "想读": "能明确指出本单元最值得亲历的经历，而非罗列设定。",
+        "能写": "关键规则、事件因果和章节展开足以连续写作多章，无需写手补造关键输入；可发挥细节与关键缺失已区分。",
+        "人物成立": "主要事件由人物的欲望与选择推动，而非依次参观设定。",
+        "接得上": "承接与持续后果清楚，单元兑现不等于世界和关系复位。"
+      },
+      "headings": {
+        "h2_min": 6,
+        "h2_max": 6,
+        "h3_max": 4,
+        "max_depth": 3,
+        "required_h2": [
+          "目标",
+          "边界",
+          "人物与机制",
+          "事件链与章节展开",
+          "批次与接续",
+          "交付与伏笔"
+        ]
+      }
+    },
+    "candidate": {
+      "markdown": true,
+      "max_chars": 12000,
+      "default_level": "L3",
+      "template_title": "候选稿",
+      "headings": {
+        "h2_min": 0,
+        "h2_max": 3,
+        "h3_max": 2,
+        "max_depth": 3
+      }
+    },
+    "continuity": {
+      "markdown": true,
+      "max_chars": 3200,
+      "default_level": "L3",
+      "template_title": "连续性记录",
+      "headings": {
+        "h2_min": 3,
+        "h2_max": 5,
+        "h3_max": 2,
+        "max_depth": 3,
+        "required_h2": [
+          "来源正文锚",
+          "当前变化",
+          "后续消费者或退出条件"
+        ]
+      }
+    },
+    "machine_schema": {
+      "markdown": false,
+      "max_chars": 30000
+    },
+    "machine_registry": {
+      "markdown": false,
+      "max_chars": 30000
+    },
+    "machine_domain_catalog": {
+      "markdown": false,
+      "max_chars": 8000
+    },
+    "machine_pointer": {
+      "markdown": false,
+      "max_chars": 4000
+    },
+    "machine_catalog": {
+      "markdown": false,
+      "max_chars": 8000
+    },
+    "machine_pipeline": {
+      "markdown": false,
+      "max_chars": 4000
+    },
+    "source_record": {
+      "markdown": false,
+      "max_chars": 8000
+    },
+    "runtime": {
+      "markdown": false,
+      "max_chars": 30000
+    },
+    "test": {
+      "markdown": false,
+      "max_chars": 30000
+    },
+    "volume": {
+      "markdown": true,
+      "max_chars": 7000,
+      "default_level": "L2",
+      "template_title": "卷纲",
+      "slot_prompts": {
+        "承接与卷目标": "写明承接哪些已发生事实和长线任务，以及本卷要完成的主要目标；不得机械覆盖已接受正文。",
+        "体验与世界展开": "写出本卷主要经历与体验如何展开，世界机制怎样进入人物生活；禁止把本卷写成设定参观。",
+        "人物与长线变化": "写出本卷人物变化、关系变化，以及长线欲望与矛盾在本卷的进展。",
+        "单元序列": "列出单元序列，说明各单元的作用、因果和持续后果；允许安静相处，不要求每单元固定对抗或反转。",
+        "伏笔与回收": "标明重要承诺如何建立、发展或兑现；未兑现的须说明去向，设计预期不能当成正式事实。",
+        "卷末状态": "写出卷末人物、关系与处境，以及留给下一卷的动力；远期保留弹性，不预写下一卷正文。"
+      },
+      "human_acceptance": {
+        "接得上": "已发生事实与长线任务清楚，且不覆盖已接受正文。",
+        "能设计单元": "单元序列有作用、因果和持续后果，足以开始单元设计。",
+        "体验成立": "本卷经历是人物生活中的体验，不是设定参观。",
+        "交得出": "卷末状态与下一卷动力清楚，远期仍有弹性。"
+      },
+      "headings": {
+        "h2_min": 6,
+        "h2_max": 6,
+        "h3_max": 4,
+        "max_depth": 3,
+        "required_h2": [
+          "承接与卷目标",
+          "体验与世界展开",
+          "人物与长线变化",
+          "单元序列",
+          "伏笔与回收",
+          "卷末状态"
+        ]
+      }
+    },
+    "machine_process": {
+      "markdown": false,
+      "max_chars": 48000
+    }
+  },
+  "registry": {
+    "required": [
+      "schema",
+      "document_schema",
+      "budget_unit",
+      "levels",
+      "authority_values",
+      "managed_assets",
+      "families",
+      "read_groups",
+      "indexes",
+      "executables",
+      "catalogs"
+    ],
+    "asset_required": [
+      "path",
+      "type",
+      "owner",
+      "level",
+      "authority",
+      "lifecycle",
+      "purpose"
+    ],
+    "asset_optional": [
+      "max_chars",
+      "budget_reason",
+      "body_sha256"
+    ],
+    "family_required": [
+      "id",
+      "path_pattern",
+      "type",
+      "owner_role",
+      "level",
+      "initialization_condition",
+      "purpose"
+    ],
+    "family_optional": [
+      "index",
+      "catalog"
+    ],
+    "index_required": [
+      "path",
+      "directory",
+      "children"
+    ],
+    "read_group_required": [
+      "members",
+      "control_max_chars"
+    ],
+    "executable_required": [
+      "path",
+      "capability",
+      "consumers",
+      "inputs",
+      "outputs",
+      "write_set",
+      "tests"
+    ],
+    "required_singletons": [
+      "registry.json",
+      "current.json",
+      "sources.json",
+      "control/schema.json",
+      "control/pipeline.json",
+      "runtime/cli.py"
+    ]
+  },
+  "files": {
+    "code_directory": "runtime",
+    "test_directory": "runtime/tests",
+    "process_directory": "runtime/runs",
+    "recovery_directory": "runtime/publication_journal",
+    "test_prefix": "test_",
+    "domain_catalog_name": "assets.json",
+    "code_type": "runtime",
+    "test_type": "test",
+    "schema_type": "machine_schema",
+    "domain_catalog_type": "machine_domain_catalog",
+    "identity_catalog_type": "machine_catalog",
+    "managed_suffixes": [".md", ".py", ".json"],
+    "content_types": ["core", "setting", "character", "route", "volume", "unit", "task", "candidate", "review", "continuity", "prose"],
+    "control_types": ["control", "index", "stage"],
+    "collection_index_policy": "opt_in",
+    "human_review": ["business_value", "duty_clarity"],
+    "path_types": {
+      "registry.json": "machine_registry",
+      "current.json": "machine_pointer",
+      "sources.json": "source_record",
+      "control/schema.json": "machine_schema",
+      "control/pipeline.json": "machine_pipeline",
+      "book/catalog.json": "machine_catalog"
+    }
+  },
+  "naming": {
+    "slug_pattern": "^[a-z][a-z0-9_]*$",
+    "python_stem_pattern": "^[a-z][a-z0-9_]*$",
+    "fixed_names": [
+      "README.md",
+      "AGENTS.md"
+    ],
+    "python_types": [
+      "runtime",
+      "test"
+    ]
+  },
+  "current": {
+    "schema_value": "experience_lab.current.v2",
+    "required": [
+      "schema",
+      "updated",
+      "task",
+      "step",
+      "status",
+      "entry",
+      "read_group",
+      "blocker",
+      "next_action",
+      "stage",
+      "unit_id"
+    ],
+    "status_values": [
+      "in_progress",
+      "awaiting_user_review",
+      "blocked"
+    ]
+  },
+  "catalog": {
+    "required": [
+      "schema",
+      "purpose",
+      "entries"
+    ],
+    "entry_required": [
+      "chapter_id",
+      "order",
+      "path"
+    ],
+    "path_pattern": "book/chapters/{chapter_id}.md"
+  },
+  "pipeline": {
+    "schema_value": "experience_lab.pipeline.v1",
+    "path": "control/pipeline.json",
+    "control_stage": "control",
+    "none_token": "none",
+    "required": [
+      "schema",
+      "stages"
+    ],
+    "stage_required": [
+      "id",
+      "role",
+      "contract",
+      "content_type",
+      "write_family",
+      "entry_family",
+      "next"
+    ]
+  },
+  "limits": {
+    "managed_assets": 80,
+    "families": 24,
+    "read_groups": 12,
+    "indexes": 24,
+    "executables": 8,
+    "pipeline_stages": 8,
+    "repair_limit_max": 3
+  },
+  "domain": {
+    "schema_value": "experience_lab.assets.v1",
+    "max_domains": 8,
+    "max_entries": 32,
+    "max_shards": 8,
+    "max_depth": 1
+  },
+  "run": {
+    "schema_value": "experience_lab.run.v1",
+    "directory": "runtime/runs",
+    "path_pattern": "runtime/runs/{stage}__{unit_id}.json",
+    "max_records": 32,
+    "max_bytes": 48000,
+    "max_tracked_files": 200,
+    "pack_files": 6,
+    "pack_chars": 8000,
+    "statuses": [
+      "prepared",
+      "submitted",
+      "stopped",
+      "applied"
+    ],
+    "required": [
+      "schema",
+      "pack_id",
+      "stage",
+      "unit_id",
+      "write_path",
+      "header",
+      "baseline",
+      "initial_hash",
+      "candidate_hash",
+      "attempts",
+      "status"
+    ]
+  },
+  "story": {
+    "plan_schema": "story.unit_plan.v1",
+    "plan_path": "work/units/{unit_id}/plan.json",
+    "actors_path": "work/units/{unit_id}/actors.json",
+    "plan_required": [
+      "schema",
+      "unit_id",
+      "volume_ref",
+      "unit_design_ref",
+      "chapter_order",
+      "chapter_paths",
+      "batch_groups",
+      "continuity_read_set",
+      "writer_id",
+      "reviewer_id",
+      "source_hashes",
+      "predecessor_unit_id"
+    ],
+    "chapter_roots": [
+      "work/units/"
+    ],
+    "unit_max_chapters": 12,
+    "batch_max_chapters": 3,
+    "writer_pack_chars": 32000,
+    "review_pack_chars": 150000,
+    "tail_chars": 800,
+    "continuity_max_entries": 32,
+    "continuity_max_files": 8,
+    "process_max_bytes": 65536,
+    "review_decision_schema": "story.review_decision.v1",
+    "continuity_schema": "story.continuity.v1",
+    "accepted_status": "accepted",
+    "unit_path_prefix": "work/units/{unit_id}",
+    "cold_prompts": [
+      "是否愿意继续读，具体从哪里产生或失去兴趣。",
+      "独特体验是否真正发生，而非只出现设定名词。",
+      "人物的欲望、选择、关系是否成立。",
+      "整单元的推进、停留和结束是否有效。"
+    ],
+    "verify_prompts": [
+      "设计承诺与实际正文是否一致。",
+      "机制、人物认知与既有事实是否冲突。",
+      "新变化是否有足够正文依据。",
+      "结尾能否接入后续故事。"
+    ],
+    "review_evidence_required": [
+      "chapter_id",
+      "location",
+      "impact",
+      "action",
+      "severity"
+    ],
+    "review_severity_values": [
+      "blocking",
+      "advice"
+    ],
+    "review_decision_required": [
+      "schema",
+      "unit_id",
+      "reviewer_id",
+      "reviewer_instance_id",
+      "body_hash",
+      "outcome",
+      "evidence",
+      "return_scope",
+      "preserve"
+    ],
+    "continuity_delta_required": [
+      "schema",
+      "unit_id",
+      "body_hash",
+      "facts",
+      "open_threads",
+      "closed_threads",
+      "status",
+      "consumer"
+    ],
+    "continuity_thread_required": [
+      "id",
+      "state",
+      "summary",
+      "source_unit_id"
+    ],
+    "continuity_open_states": [
+      "open",
+      "carried"
+    ],
+    "continuity_closed_states": [
+      "resolved",
+      "exited"
+    ]
+  },
+  "execution": {
+    "guard_path": "runtime/runs/story__{unit_id}__{slot}.json",
+    "review_path": "runtime/runs/review__{unit_id}.json",
+    "checkpoint_path": "runtime/runs/batch__{unit_id}__{batch_index}.json",
+    "guard_required": ["unit_id", "slot", "writes", "headers", "baseline", "status", "pack_id"],
+    "review_record_required": ["unit_id", "body_hash", "actor_hash", "design_hash", "status", "cold_observations", "decision"],
+    "checkpoint_required": ["schema", "unit_id", "batch_index", "completed"],
+    "checkpoint_schema": "story.batch_checkpoint.v1",
+    "action_stages": {
+      "design": [
+        "unit_design"
+      ],
+      "design_check": [
+        "unit_design"
+      ],
+      "plan": [
+        "unit_design"
+      ],
+      "writer": [
+        "write"
+      ],
+      "checkpoint": [
+        "write"
+      ],
+      "cold": [
+        "review"
+      ],
+      "verify": [
+        "review"
+      ],
+      "decision": [
+        "review"
+      ],
+      "publish": [
+        "accept"
+      ],
+      "recover": [
+        "accept"
+      ],
+      "next": [
+        "unit_design",
+        "accept"
+      ]
+    },
+    "design_types": {
+      "route": ["core"],
+      "volume": ["core", "route"],
+      "unit": ["core", "route", "volume"]
+    },
+    "design_pack_chars": 24000,
+    "design_pack_files": 8,
+    "actor_max_entries": 8,
+    "review_outcomes": [
+      "accept",
+      "prose_return",
+      "design_return",
+      "direction_stop"
+    ]
+  },
+  "publication": {
+    "journal_schema": "publication.journal.v1",
+    "commit_schema": "publication.commit.v1",
+    "journal_directory": "runtime/publication_journal",
+    "journal_path_pattern": "runtime/publication_journal/{unit_id}.json",
+    "commit_marker_path_pattern": "runtime/publication_journal/{unit_id}.commit.json",
+    "continuity_path_pattern": "continuity/units/{unit_id}.json",
+    "catalog_path": "book/catalog.json",
+    "chapter_family": "book.chapter.prose",
+    "max_journal_bytes": 600000,
+    "max_catalog_entries": 128,
+    "journal_required": [
+      "schema",
+      "unit_id",
+      "body_hash",
+      "state",
+      "targets",
+      "created_at"
+    ],
+    "commit_required": [
+      "schema",
+      "unit_id",
+      "body_hash",
+      "catalog_hash",
+      "assets_hash",
+      "continuity_hash",
+      "chapter_hashes"
+    ]
+  },
+  "git": {
+    "trunk": "main",
+    "foundation_branch": "framework",
+    "lab_module": "lab",
+    "actions": ["status", "init", "commit", "snapshot"],
+    "commit_required": ["module", "message", "author_name", "author_email"],
+    "snapshot_required": ["branch"],
+    "message_max_chars": 200,
+    "secret_names": [".env", "credentials.json"],
+    "ignore": [
+      "/runtime/runs/",
+      "/runtime/publication_journal/",
+      "__pycache__/",
+      "*.pyc",
+      ".pytest_cache/",
+      ".cursor/",
+      ".env",
+      "credentials.json"
+    ],
+    "modules": {
+      "lab": {
+        "paths": ["."],
+        "purpose": "整仓骨架或一次性基线，不含忽略区"
+      },
+      "control": {
+        "paths": ["control/", "AGENTS.md", "README.md", "current.json", "registry.json"],
+        "purpose": "规则、入口与控制面"
+      },
+      "runtime": {
+        "paths": ["runtime/"],
+        "purpose": "运行时与测试"
+      },
+      "core": {
+        "paths": ["core/"],
+        "purpose": "阅读承诺与核心约束"
+      },
+      "canon": {
+        "paths": ["canon/"],
+        "purpose": "已批准设定"
+      },
+      "design": {
+        "paths": ["design/"],
+        "purpose": "长线、卷纲与单元设计"
+      },
+      "work": {
+        "paths": ["work/"],
+        "purpose": "计划、候选与过程工作区"
+      },
+      "book": {
+        "paths": ["book/"],
+        "purpose": "正式正文与章序"
+      },
+      "continuity": {
+        "paths": ["continuity/"],
+        "purpose": "正式连续性快照"
+      },
+      "experiments": {
+        "paths": ["experiments/"],
+        "purpose": "保留试验与样稿"
+      },
+      "sources": {
+        "paths": ["sources.json"],
+        "purpose": "来源记录"
+      }
+    }
+  }
+}

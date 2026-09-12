@@ -1,0 +1,23 @@
+{
+  "schema":"experience_lab.sources.v1",
+  "captured_on":"2026-09-10",
+  "hash_algorithm":"sha256_raw_bytes",
+  "note":"来源均只读；清单用于溯源，不授予模型默认读取全表的权限。选择性提炼，不宣称与原规则全集等价或已通过正式迁移。",
+  "control_decisions":{
+    "retained":["唯一owner与文件交接","单入口和定点读取","保留用户改动","写手不自签验收","用户方向决定后才扩大范围"],
+    "adapted":["用独立实验状态代替三轨正式游标","按任务读取组控制上下文","机器卫生与阅读通过分离"],
+    "not_migrated":["P0–P6与A0阶段执行器","authority manifest全库","Mix生产包与签署协议","原工程写手技能","正文终稿与状态库","卷次与篇幅配额"],
+    "reason":"先验证阅读体验，避免旧工具依赖、写集和排期在新空间中被误认为已完整兼容"
+  },
+  "sources":[
+    {"id":"S01","path":"D:/Everflow Narrative Engine/AGENTS.md","sha256":"c3b4aae4573b2ead1bafb5dd6abd011bcc12592de3167fe7f7f393c753946980","use":"协作纪律"},
+    {"id":"S02","path":"D:/Everflow Narrative Engine/_meta/agent_context_contract.md","sha256":"5da7a71848533026731bbfcbd8a3d7e1eee8d1bb19446adb9ee7dcf6a47a3bcb","use":"最小读集和上下文边界"},
+    {"id":"S03","path":"D:/Everflow Narrative Engine/01_methodology/markdown_format_rules.md","sha256":"bd48ec3f618723eeab904e2ce79b9393d1a268b066d312d8001eb5a566c73ebd","use":"格式规范选择性提炼"},
+    {"id":"S04","path":"D:/Everflow Narrative Engine/02_ip_bible/premise.md","sha256":"d8856c7302ece3f31aa9f080e82f69c004e2e8343ce2674244457d70a36f1ae2","use":"故事核心前提"},
+    {"id":"S05","path":"D:/Everflow Narrative Engine/02_ip_bible/canon_lock.md","sha256":"acb444fcd930d8003d3c2458fa590d4ef8005ef8f8558238667f4cf40d675ad2","use":"校对边界与故事优先"},
+    {"id":"S06","path":"D:/Everflow Narrative Engine/02_ip_bible/traditional_culture_layer.md","sha256":"8dc50387849ccfad53e868b99552c8269ea5449894f3634dfa9517ba17b1929b","use":"术数与历史方向；原卷次不作为实验排期"},
+    {"id":"S07","path":"D:/Everflow Narrative Engine/02_ip_bible/characters/core_team/00_林尽弦_主角.md","sha256":"fd392abd60154d291d843e6e8284ffcd1a7cefb95fb1bcc129b81f697dc86a06","use":"主角最小身份与动作"},
+    {"id":"S08","path":"D:/Everflow Narrative Engine/05_chapters/units/INS002/C001.md","sha256":"63e0d8b23016649cda25966f6fd339a61939df6084473205f71d1b5e9ce3db02","use":"仅开头160行体验参照"},
+    {"id":"S09","path":"D:/Everflow Narrative Engine/05_chapters/units/INS002/C003.md","sha256":"dc305cec6b7d7f210e3958e4c6e8bc3502efed0982b0a81b47bf32d1e893500e","use":"仅末尾130行体验参照"}
+  ]
+}

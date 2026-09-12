@@ -1,0 +1,67 @@
+{
+  "schema": "experience_lab.assets.v1",
+  "domain": "experiments",
+  "entries": [
+    {
+      "path": "experiments/reference/direction.md",
+      "type": "control",
+      "owner": "experiment_direction_reference",
+      "level": "L2",
+      "authority": "reference",
+      "lifecycle": "retained",
+      "purpose": "E01 体验方向参考"
+    },
+    {
+      "path": "experiments/reference/anchors.md",
+      "type": "control",
+      "owner": "experiment_anchor_reference",
+      "level": "L3",
+      "authority": "reference",
+      "lifecycle": "retained",
+      "purpose": "E01 锚点参考"
+    },
+    {
+      "path": "experiments/E01/task.md",
+      "type": "task",
+      "owner": "E01_task",
+      "level": "L2",
+      "authority": "experimental",
+      "lifecycle": "accepted",
+      "purpose": "单次试验范围"
+    },
+    {
+      "path": "experiments/E01/01_bridge.md",
+      "type": "prose",
+      "owner": "E01_bridge",
+      "level": "L3",
+      "authority": "experimental",
+      "lifecycle": "accepted_sample",
+      "max_chars": 3600,
+      "budget_reason": "E01 为短场景试稿",
+      "body_sha256": "93a90dfcdf67bb158099aafdfc1e79e55277029e026f4c31446067ac9ce94c1b",
+      "purpose": "异境冒险样稿"
+    },
+    {
+      "path": "experiments/E01/02_afternoon.md",
+      "type": "prose",
+      "owner": "E01_afternoon",
+      "level": "L3",
+      "authority": "experimental",
+      "lifecycle": "accepted_sample",
+      "max_chars": 3600,
+      "budget_reason": "E01 为短场景试稿",
+      "body_sha256": "71d112b8d75a0eae10ada477712ab91843156e0e39744caedf45e398cc15b832",
+      "purpose": "特殊生活样稿"
+    },
+    {
+      "path": "experiments/E01/review.md",
+      "type": "review",
+      "owner": "E01_review",
+      "level": "L3",
+      "authority": "experimental",
+      "lifecycle": "accepted",
+      "purpose": "验收边界"
+    }
+  ],
+  "shards": []
+}

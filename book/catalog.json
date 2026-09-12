@@ -1,0 +1,5 @@
+{
+  "schema": "experience_lab.book_catalog.v1",
+  "purpose": "正式章节的稳定身份与顺序目录；当前为空，不预造章节 ID",
+  "entries": []
+}

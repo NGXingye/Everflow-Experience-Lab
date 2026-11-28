@@ -809,7 +809,7 @@
         "purpose": "保留试验与样稿"
       },
       "sources": {
-        "paths": ["sources.json", "references/prose/", ".gitattributes"],
+        "paths": ["sources.json", ".gitattributes"],
         "purpose": "来源记录"
       }
     }

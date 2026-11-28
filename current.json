@@ -1,13 +1,14 @@
 {
-  "schema": "experience_lab.current.v2",
-  "updated": "2026-09-12",
-  "task": "content_pipeline_ready",
-  "step": "user_review",
-  "status": "awaiting_user_review",
-  "entry": "control/production_flow.md",
-  "read_group": "production_review",
+  "author_revision": null,
   "blocker": null,
-  "next_action": "Git 主干 main 用于后续生产，framework 为骨架副本；下一步内容仍是旧资产盘点与新版本核心设定裁定，不自动写作",
-  "stage": "control",
-  "unit_id": "none"
+  "entry": "work/units/first_night_ferry_r2/task.md",
+  "next_action": "等待作者试读 experiments/E02/review.md 的路引小样，决定技法是否可复用及正文采用范围。",
+  "read_group": "production_review",
+  "schema": "experience_lab.current.v2",
+  "stage": "write",
+  "status": "awaiting_user_review",
+  "step": "author_read",
+  "task": "write",
+  "unit_id": "first_night_ferry_r2",
+  "updated": "2026-11-28"
 }

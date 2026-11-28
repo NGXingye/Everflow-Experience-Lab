@@ -1,6 +1,6 @@
 # 代码契约
 
-> 版本：v0.5.2 · 等级：L1
+> 版本：v0.5.3 · 等级：L1
 > 更新：2026-09-12
 > 状态：active
 
@@ -12,7 +12,7 @@ cli 是唯一公开入口。contract_schema 解析 JSON；durable 提供原子�
 
 story_pipeline 只编译单元计划、批次读包与 checkpoint，不读 current。story_run 按 current 授权父操作并锁写集，再调用 pipeline 或 publication。二者按「编译 / 授权门面」分工，名称已区分，不合并、不改名。
 
-task_run 只保留兼容任务关（prepare/gate/act）。落盘原语已迁出，避免业务模块夹带基础设施。publication 管理正式收录与恢复。git_run 只做分类提交与骨架分支副本，不写 current、不改 git config、不 push、不重写历史。入口调服务，服务不回调入口。运行时不写故事、不替用户批准、不写 current。
+task_run 只保留兼容任务关（prepare/gate/act）。落盘原语已迁出，避免业务模块夹带基础设施。publication 管理正式收录与恢复。git_run 做分类提交、骨架副本，以及只向 schema 远端推送 main/framework；不写 current、不改用户身份、不 force、不重写历史。入口调服务，服务不回调入口。运行时不写故事、不替用户批准、不写 current。
 
 ## 编码规范
 

@@ -458,6 +458,7 @@
   },
   "current": {
     "schema_value": "experience_lab.current.v2",
+    "author_revision_limits": {"scope": 80, "change": 160, "acceptance": 120},
     "required": [
       "schema",
       "updated",
@@ -587,6 +588,13 @@
     "continuity_schema": "story.continuity.v1",
     "accepted_status": "accepted",
     "unit_path_prefix": "work/units/{unit_id}",
+    "style_standard": [
+      "文风试行 v1。按冻结设计兑现事实、人物所知和关键选择。用词、对白、心理与停顿由写手取舍。",
+      "话说顺。听者只听一遍也能分清谁在说话、声音从哪里来。换人或换景时，可顺着刚才的动作、问题或声音接过去；说话人清楚时直接写对白。",
+      "细节分轻重。经过的地方可以一笔带过。值得停留的细节要让人看见人物在意什么，或给后来的一声、一眼添一层意思。安静也可以是这场戏的滋味。",
+      "给读者会意的余地。人物起先相信什么、忽然看见什么、接下来想怎么办，要有可听见的依据。动作已经说清的情绪可省去命名；只有人物自己知道的误会、欲望、犹豫，值得用他的口气写出来。",
+      "技法小例（示意）：客人把手伸去接酒。主人却捏着杯沿没松手。‘你哥呢？’客人只好把手放回膝上。一次递杯能让寒暄变成盘问，写到手落下即可。场景按自身需要取舍。"
+    ],
     "cold_prompts": [
       "是否愿意继续读，具体从哪里产生或失去兴趣。",
       "独特体验是否真正发生，而非只出现设定名词。",
@@ -597,7 +605,7 @@
       "设计承诺与实际正文是否一致。",
       "机制、人物认知与既有事实是否冲突。",
       "新变化是否有足够正文依据。",
-      "结尾能否接入后续故事。"
+      "结尾能否接入后续故事。对照文风标准复核冷读记录，选最影响理解或情绪的一处，给章位、原句、初读感受和可选取舍。分清事实矛盾与听感偏好；偏好交作者终审。"
     ],
     "review_evidence_required": [
       "chapter_id",
@@ -661,9 +669,11 @@
       "design_check": [
         "unit_design"
       ],
+      "init_chapters": ["unit_design"],
       "plan": [
         "unit_design"
       ],
+      "trial_writer": ["write"],
       "writer": [
         "write"
       ],
@@ -738,9 +748,12 @@
     "trunk": "main",
     "foundation_branch": "framework",
     "lab_module": "lab",
-    "actions": ["status", "init", "commit", "snapshot"],
+    "remote_name": "origin",
+    "remote_url": "https://github.com/NGXingye/Everflow-Experience-Lab.git",
+    "actions": ["status", "init", "commit", "snapshot", "remote", "push"],
     "commit_required": ["module", "message", "author_name", "author_email"],
     "snapshot_required": ["branch"],
+    "push_required": ["branch"],
     "message_max_chars": 200,
     "secret_names": [".env", "credentials.json"],
     "ignore": [
@@ -751,7 +764,8 @@
       ".pytest_cache/",
       ".cursor/",
       ".env",
-      "credentials.json"
+      "credentials.json",
+      "/references/prose/"
     ],
     "modules": {
       "lab": {
@@ -795,7 +809,7 @@
         "purpose": "保留试验与样稿"
       },
       "sources": {
-        "paths": ["sources.json"],
+        "paths": ["sources.json", "references/prose/", ".gitattributes"],
         "purpose": "来源记录"
       }
     }

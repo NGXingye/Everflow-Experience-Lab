@@ -178,15 +178,6 @@
       "purpose": "唯一生产阶段目录"
     },
     {
-      "path": "control/templates/index.md",
-      "type": "index",
-      "owner": "template_navigation",
-      "level": "L1",
-      "authority": "reference",
-      "lifecycle": "active",
-      "purpose": "模板生成入口"
-    },
-    {
       "path": "control/stages/index.md",
       "type": "index",
       "owner": "stage_navigation",
@@ -223,15 +214,6 @@
       "purpose": "试验参考导航"
     },
     {
-      "path": "experiments/E01/index.md",
-      "type": "index",
-      "owner": "E01_navigation",
-      "level": "L2",
-      "authority": "reference",
-      "lifecycle": "accepted",
-      "purpose": "E01 文件集局部入口"
-    },
-    {
       "path": "runtime/cli.py",
       "type": "runtime",
       "owner": "runtime_cli",
@@ -239,6 +221,15 @@
       "authority": "reference",
       "lifecycle": "active",
       "purpose": "卫生检查、信号装箱、关卡核验与拒绝式 apply"
+    },
+    {
+      "path": "runtime/user.md",
+      "type": "control",
+      "owner": "runtime_user_guide",
+      "level": "L3",
+      "authority": "reference",
+      "lifecycle": "active",
+      "purpose": "给用户阅读的运行时说明；不进模型默认读集"
     },
     {
       "path": "runtime/contract_schema.py",
@@ -707,26 +698,6 @@
       ],
       "control_max_chars": 5000
     },
-    "E01_context": {
-      "members": [
-        "experiments/reference/index.md",
-        "experiments/reference/direction.md",
-        "experiments/reference/anchors.md",
-        "experiments/E01/index.md",
-        "experiments/E01/task.md",
-        "experiments/E01/review.md",
-        "experiments/E01/01_bridge.md",
-        "experiments/E01/02_afternoon.md"
-      ],
-      "control_max_chars": 10000
-    },
-    "E01_cold_read": {
-      "members": [
-        "experiments/E01/01_bridge.md",
-        "experiments/E01/02_afternoon.md"
-      ],
-      "control_max_chars": 0
-    },
     "production_review": {
       "members": [
         "control/production_flow.md",
@@ -906,14 +877,8 @@
       "path": "control/index.md",
       "directory": "control",
       "children": [
-        "control/templates/index.md",
         "control/stages/index.md"
       ]
-    },
-    {
-      "path": "control/templates/index.md",
-      "directory": "control/templates",
-      "children": []
     },
     {
       "path": "control/stages/index.md",
@@ -924,18 +889,12 @@
       "path": "experiments/index.md",
       "directory": "experiments",
       "children": [
-        "experiments/E01/index.md",
         "experiments/reference/index.md"
       ]
     },
     {
       "path": "experiments/reference/index.md",
       "directory": "experiments/reference",
-      "children": []
-    },
-    {
-      "path": "experiments/E01/index.md",
-      "directory": "experiments/E01",
       "children": []
     }
   ],

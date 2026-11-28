@@ -1,6 +1,106 @@
 {
-  "schema": "experience_lab.assets.v1",
   "domain": "work",
-  "entries": [],
+  "entries": [
+    {
+      "authority": "provisional",
+      "level": "L3",
+      "lifecycle": "active",
+      "owner": "ch_90245e96cd8544929720c4b96d98c43b",
+      "path": "work/units/first_night_ferry_r2/drafts/ch_90245e96cd8544929720c4b96d98c43b.md",
+      "purpose": "首夜第1章候选稿",
+      "type": "candidate"
+    },
+    {
+      "authority": "provisional",
+      "level": "L3",
+      "lifecycle": "active",
+      "owner": "ch_3d2e076632204311944097efad8b5715",
+      "path": "work/units/first_night_ferry_r2/drafts/ch_3d2e076632204311944097efad8b5715.md",
+      "purpose": "首夜第2章候选稿",
+      "type": "candidate"
+    },
+    {
+      "authority": "provisional",
+      "level": "L3",
+      "lifecycle": "active",
+      "owner": "ch_f019a5b8a4e24dfdab15a05884e3513e",
+      "path": "work/units/first_night_ferry_r2/drafts/ch_f019a5b8a4e24dfdab15a05884e3513e.md",
+      "purpose": "首夜第3章候选稿",
+      "type": "candidate"
+    },
+    {
+      "authority": "provisional",
+      "level": "L3",
+      "lifecycle": "active",
+      "owner": "ch_566ac210d0624789898a1a53c6150d18",
+      "path": "work/units/first_night_ferry_r2/drafts/ch_566ac210d0624789898a1a53c6150d18.md",
+      "purpose": "首夜第4章候选稿",
+      "type": "candidate"
+    },
+    {
+      "authority": "provisional",
+      "level": "L3",
+      "lifecycle": "active",
+      "owner": "ch_9846822724c44e7c8e13450dd08c636f",
+      "path": "work/units/first_night_ferry_r2/drafts/ch_9846822724c44e7c8e13450dd08c636f.md",
+      "purpose": "首夜第5章候选稿",
+      "type": "candidate"
+    },
+    {
+      "authority": "provisional",
+      "level": "L3",
+      "lifecycle": "active",
+      "owner": "ch_d311f921fe4c4e7c8288a64f8ab1941c",
+      "path": "work/units/first_night_ferry_r2/drafts/ch_d311f921fe4c4e7c8288a64f8ab1941c.md",
+      "purpose": "首夜第6章候选稿",
+      "type": "candidate"
+    },
+    {
+      "authority": "provisional",
+      "level": "L3",
+      "lifecycle": "active",
+      "owner": "ch_d4d1995eba6546938d22df2ca74164a9",
+      "path": "work/units/first_night_ferry_r2/drafts/ch_d4d1995eba6546938d22df2ca74164a9.md",
+      "purpose": "首夜第7章候选稿",
+      "type": "candidate"
+    },
+    {
+      "authority": "provisional",
+      "level": "L3",
+      "lifecycle": "active",
+      "owner": "ch_b02d3cf1778c43369bd2c65783ec16b6",
+      "path": "work/units/first_night_ferry_r2/drafts/ch_b02d3cf1778c43369bd2c65783ec16b6.md",
+      "purpose": "首夜第8章候选稿",
+      "type": "candidate"
+    },
+    {
+      "authority": "reference",
+      "level": "L2",
+      "lifecycle": "active",
+      "owner": "unit_actors",
+      "path": "work/units/first_night_ferry_r2/actors.json",
+      "purpose": "首夜写作与独立审读身份登记",
+      "type": "machine_process"
+    },
+    {
+      "authority": "reference",
+      "level": "L2",
+      "lifecycle": "active",
+      "owner": "work_units_first_night_ferry_r2_plan.json",
+      "path": "work/units/first_night_ferry_r2/plan.json",
+      "purpose": "单元写作计划",
+      "type": "machine_process"
+    },
+    {
+      "authority": "provisional",
+      "level": "L2",
+      "lifecycle": "active",
+      "owner": "first_night_ferry_r2",
+      "path": "work/units/first_night_ferry_r2/task.md",
+      "purpose": "作者读稿决策与首批修订记录",
+      "type": "task"
+    }
+  ],
+  "schema": "experience_lab.assets.v1",
   "shards": []
 }

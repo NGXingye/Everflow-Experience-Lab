@@ -1,0 +1,23 @@
+{
+  "identities": [
+    {
+      "id": "codex_writer",
+      "roles": [
+        "writer"
+      ]
+    },
+    {
+      "id": "codex_reviewer",
+      "roles": [
+        "reviewer"
+      ]
+    }
+  ],
+  "instances": [
+    {
+      "id": "codex_writer_batch_01",
+      "identity_id": "codex_writer",
+      "role": "writer"
+    }
+  ]
+}

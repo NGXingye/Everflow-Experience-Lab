@@ -1,6 +1,34 @@
 {
-  "schema": "experience_lab.assets.v1",
   "domain": "design",
-  "entries": [],
+  "entries": [
+    {
+      "authority": "formal",
+      "level": "L2",
+      "lifecycle": "accepted",
+      "owner": "route_design",
+      "path": "design/route.md",
+      "purpose": "长线设计：阅读承诺、欲望矛盾与关系、世界进入生活、各卷因果、方向与弹性",
+      "type": "route"
+    },
+    {
+      "authority": "formal",
+      "level": "L2",
+      "lifecycle": "accepted",
+      "owner": "volume_one_design",
+      "path": "design/volumes/v1.md",
+      "purpose": "第一卷卷纲：钱到资格到身份，四单元序列，卷末得担保而渡路仍断",
+      "type": "volume"
+    },
+    {
+      "authority": "formal",
+      "level": "L2",
+      "lifecycle": "accepted",
+      "owner": "design_steward",
+      "path": "design/units/first_night_ferry.md",
+      "purpose": "已确认的首夜八章单元设计，供分批写作与整单元核对。",
+      "type": "unit"
+    }
+  ],
+  "schema": "experience_lab.assets.v1",
   "shards": []
 }

@@ -14,6 +14,7 @@
 
 <!-- GENERATED_FILE_LIST:START -->
 - [assets.json](assets.json)：design 域实例登记与有界分片入口
+- [route.md](route.md)：长线设计：阅读承诺、欲望矛盾与关系、世界进入生活、各卷因果、方向与弹性
 <!-- GENERATED_FILE_LIST:END -->
 
 ## 待初始化文件族

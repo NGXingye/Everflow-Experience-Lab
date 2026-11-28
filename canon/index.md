@@ -13,7 +13,9 @@
 ## 直接子域
 
 <!-- GENERATED_FILE_LIST:START -->
+- [arts.md](arts.md)：术数的分布与边界、看与问、年头与人、做与凭据；不含学习进度与流派谱系
 - [assets.json](assets.json)：canon 域实例登记与有界分片入口
+- [world.md](world.md)：夜班与路网、年头与规矩、下沉与往来、籍与白身、非人差异；不含术数体系与长线
 <!-- GENERATED_FILE_LIST:END -->
 
 ## 待初始化文件族

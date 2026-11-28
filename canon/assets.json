@@ -1,6 +1,43 @@
 {
-  "schema": "experience_lab.assets.v1",
   "domain": "canon",
-  "entries": [],
+  "entries": [
+    {
+      "authority": "formal",
+      "level": "L3",
+      "lifecycle": "accepted",
+      "owner": "world_setting",
+      "path": "canon/world.md",
+      "purpose": "夜班与路网、年头与规矩、下沉与往来、籍与白身、非人差异；不含术数体系与长线",
+      "type": "setting"
+    },
+    {
+      "authority": "formal",
+      "level": "L3",
+      "lifecycle": "accepted",
+      "owner": "arts_setting",
+      "path": "canon/arts.md",
+      "purpose": "术数的分布与边界、看与问、年头与人、做与凭据；不含学习进度与流派谱系",
+      "type": "setting"
+    },
+    {
+      "authority": "provisional",
+      "level": "L3",
+      "lifecycle": "draft",
+      "owner": "canon_steward",
+      "path": "canon/characters/lin_jinxian.md",
+      "purpose": "林尽弦已确认取舍与待定边界；非完整定稿人物卡",
+      "type": "character"
+    },
+    {
+      "authority": "provisional",
+      "level": "L3",
+      "lifecycle": "draft",
+      "owner": "ferryman_character",
+      "path": "canon/characters/ferryman.md",
+      "purpose": "摆渡人的本事边界、动机、非人差异与首夜错误；名字与来历待定",
+      "type": "character"
+    }
+  ],
+  "schema": "experience_lab.assets.v1",
   "shards": []
 }

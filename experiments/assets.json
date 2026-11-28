@@ -1,67 +1,97 @@
 {
-  "schema": "experience_lab.assets.v1",
   "domain": "experiments",
   "entries": [
     {
-      "path": "experiments/reference/direction.md",
-      "type": "control",
+      "authority": "reference",
+      "level": "L2",
+      "lifecycle": "retained",
       "owner": "experiment_direction_reference",
-      "level": "L2",
-      "authority": "reference",
-      "lifecycle": "retained",
-      "purpose": "E01 体验方向参考"
+      "path": "experiments/reference/direction.md",
+      "purpose": "E01 体验方向参考",
+      "type": "control"
     },
     {
-      "path": "experiments/reference/anchors.md",
-      "type": "control",
+      "authority": "reference",
+      "level": "L3",
+      "lifecycle": "retained",
       "owner": "experiment_anchor_reference",
-      "level": "L3",
-      "authority": "reference",
-      "lifecycle": "retained",
-      "purpose": "E01 锚点参考"
+      "path": "experiments/reference/anchors.md",
+      "purpose": "E01 锚点参考",
+      "type": "control"
     },
     {
-      "path": "experiments/E01/task.md",
-      "type": "task",
-      "owner": "E01_task",
+      "authority": "experimental",
+      "level": "L3",
+      "lifecycle": "draft",
+      "owner": "E02_ch_90245e96cd8544929720c4b96d98c43b",
+      "path": "experiments/E02/b/ch_90245e96cd8544929720c4b96d98c43b.txt",
+      "purpose": "首夜视角对照 B 稿",
+      "type": "prose"
+    },
+    {
+      "authority": "experimental",
+      "level": "L3",
+      "lifecycle": "draft",
+      "owner": "E02_ch_3d2e076632204311944097efad8b5715",
+      "path": "experiments/E02/b/ch_3d2e076632204311944097efad8b5715.txt",
+      "purpose": "首夜视角对照 B 稿",
+      "type": "prose"
+    },
+    {
+      "authority": "experimental",
+      "level": "L3",
+      "lifecycle": "draft",
+      "owner": "E02_ch_f019a5b8a4e24dfdab15a05884e3513e",
+      "path": "experiments/E02/b/ch_f019a5b8a4e24dfdab15a05884e3513e.txt",
+      "purpose": "首夜视角对照 B 稿",
+      "type": "prose"
+    },
+    {
+      "authority": "experimental",
       "level": "L2",
-      "authority": "experimental",
-      "lifecycle": "accepted",
-      "purpose": "单次试验范围"
+      "lifecycle": "draft",
+      "owner": "E02_task",
+      "path": "experiments/E02/task.md",
+      "purpose": "试写范围与 A 版本",
+      "type": "task"
     },
     {
-      "path": "experiments/E01/01_bridge.md",
-      "type": "prose",
-      "owner": "E01_bridge",
-      "level": "L3",
       "authority": "experimental",
-      "lifecycle": "accepted_sample",
-      "max_chars": 3600,
-      "budget_reason": "E01 为短场景试稿",
-      "body_sha256": "93a90dfcdf67bb158099aafdfc1e79e55277029e026f4c31446067ac9ce94c1b",
-      "purpose": "异境冒险样稿"
+      "level": "L3",
+      "lifecycle": "draft",
+      "owner": "E02_review",
+      "path": "experiments/E02/review.md",
+      "purpose": "作者待裁决",
+      "type": "review"
     },
     {
-      "path": "experiments/E01/02_afternoon.md",
-      "type": "prose",
-      "owner": "E01_afternoon",
-      "level": "L3",
       "authority": "experimental",
-      "lifecycle": "accepted_sample",
-      "max_chars": 3600,
-      "budget_reason": "E01 为短场景试稿",
-      "body_sha256": "71d112b8d75a0eae10ada477712ab91843156e0e39744caedf45e398cc15b832",
-      "purpose": "特殊生活样稿"
+      "level": "L2",
+      "lifecycle": "draft",
+      "owner": "E02_comparison",
+      "path": "experiments/E02/comparison.json",
+      "purpose": "阅读版本映射",
+      "type": "machine_process"
     },
     {
-      "path": "experiments/E01/review.md",
-      "type": "review",
-      "owner": "E01_review",
-      "level": "L3",
-      "authority": "experimental",
-      "lifecycle": "accepted",
-      "purpose": "验收边界"
+      "authority": "reference",
+      "level": "L2",
+      "lifecycle": "retained",
+      "owner": "reader_prose_methods",
+      "path": "experiments/reference/prose_methods.md",
+      "purpose": "按阅读效果查技法与取样边界",
+      "type": "control"
+    },
+    {
+      "authority": "reference",
+      "level": "L2",
+      "lifecycle": "retained",
+      "owner": "prose_method_catalog",
+      "path": "experiments/reference/methods.json",
+      "purpose": "写作技法目录与验证状态",
+      "type": "machine_process"
     }
   ],
+  "schema": "experience_lab.assets.v1",
   "shards": []
 }

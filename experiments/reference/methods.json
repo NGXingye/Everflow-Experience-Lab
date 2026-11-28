@@ -1,0 +1,24 @@
+{
+  "schema": "story.prose_methods.v1",
+  "methods": [
+    {
+      "id": "expectation_reversal",
+      "category": "悬念",
+      "title": "用人物反应推翻预期",
+      "status": "试行",
+      "use_when": "读者已有一个合理判断，另一个人物的反应能使它动摇。先让读者弄清谁在场、谁做了什么。",
+      "technique": "先给一个足以形成判断的动作，再让另一个人物做出出乎意料的反应。读者能自己察觉矛盾时，收住解释。",
+      "sources": [
+        {
+          "source_id": "S10",
+          "work": "我不是戏神",
+          "scene": "第一章《戏鬼回家》，从寻找备用钥匙到厨房喝水时看见父母的反应。",
+          "observation": "他熟悉家门和钥匙的位置，父母见他回来却很害怕。"
+        }
+      ],
+      "example": "林想退回别人垫付的路引钱。船主认得自己的半张票，却说两人头回见。",
+      "check": "只听正文，读者从哪一句开始想问这个陌生人为什么替林付钱？",
+      "trial": "experiments/E02/review.md"
+    }
+  ]
+}

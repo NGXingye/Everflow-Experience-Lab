@@ -21,4 +21,5 @@
 
 <!-- GENERATED_FILE_LIST:START -->
 - [assets.json](assets.json)：core 域实例登记与有界分片入口
+- [promise.md](promise.md)：用户确认的创作定位与阅读承诺；不含具体世界事实
 <!-- GENERATED_FILE_LIST:END -->

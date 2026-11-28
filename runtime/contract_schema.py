@@ -53,6 +53,31 @@ def _positive(value: object) -> None:
         raise ValueError("expected positive integer")
 
 
+def validate_current(current: dict, schema: dict) -> None:
+    """Validate the pointer and its optional, unit-bound parent handoff."""
+    spec = schema["current"]
+    required = set(spec["required"])
+    _object(current, required | {"author_revision"}, required)
+    if current["schema"] != spec["schema_value"] or current["status"] not in spec["status_values"]:
+        raise ValueError("current schema mismatch")
+    revision = current.get("author_revision")
+    if revision is None:
+        return
+    limits = spec["author_revision_limits"]
+    _object(revision, set(limits) | {"unit_id"})
+    unit = current["unit_id"]
+    if (revision["unit_id"] != unit or not isinstance(unit, str)
+            or not re.fullmatch(schema["naming"]["slug_pattern"], unit)
+            or unit == schema["pipeline"]["none_token"]
+            or current["stage"] != "write" or current["status"] != "awaiting_user_review"
+            or current["entry"] != f"work/units/{unit}/task.md"):
+        raise ValueError("author_revision requires the current unit's author-read work order")
+    for field, limit in limits.items():
+        text = revision[field]
+        if not isinstance(text, str) or not text.strip() or len(text) > limit or not text.isprintable():
+            raise ValueError(f"author_revision.{field}: expected one nonempty line within {limit} characters")
+
+
 def validate_schema(schema: dict) -> None:
     """Validate every supported schema branch; unsupported extensions fail closed."""
     _object(schema, {"schema", "markdown", "types", "registry", "catalog", "naming", "current", "pipeline", "limits", "domain", "run", "story", "execution", "publication", "files", "git"})
@@ -119,7 +144,9 @@ def validate_schema(schema: dict) -> None:
         if naming[key] != "^[a-z][a-z0-9_]*$":
             raise ValueError("unsupported safe naming grammar")
     _strings(naming["fixed_names"]); _strings(naming["python_types"])
-    current = _object(schema["current"], {"schema_value","required","status_values"})
+    current = _object(schema["current"], {"schema_value","required","status_values","author_revision_limits"})
+    for limit in _object(current["author_revision_limits"], {"scope", "change", "acceptance"}).values():
+        _positive(limit)
     _strings(current["required"]); _strings(current["status_values"])
     if current["schema_value"] != "experience_lab.current.v2":
         raise ValueError("unsupported current version")
@@ -136,8 +163,9 @@ def validate_schema(schema: dict) -> None:
     _strings(run["statuses"]); _strings(run["required"])
     if not isinstance(run["path_pattern"], str) or not run["path_pattern"].startswith(run["directory"] + "/"):
         raise ValueError("run path must live in the process directory")
-    story = _object(schema["story"], {"plan_schema", "plan_path", "actors_path", "plan_required", "chapter_roots", "unit_path_prefix", "unit_max_chapters", "batch_max_chapters", "writer_pack_chars", "review_pack_chars", "tail_chars", "continuity_max_entries", "continuity_max_files", "process_max_bytes", "review_decision_schema", "continuity_schema", "accepted_status", "cold_prompts", "verify_prompts", "review_evidence_required", "review_severity_values", "review_decision_required", "continuity_delta_required", "continuity_thread_required", "continuity_open_states", "continuity_closed_states"})
+    story = _object(schema["story"], {"plan_schema", "plan_path", "actors_path", "plan_required", "chapter_roots", "unit_path_prefix", "unit_max_chapters", "batch_max_chapters", "writer_pack_chars", "review_pack_chars", "tail_chars", "continuity_max_entries", "continuity_max_files", "process_max_bytes", "review_decision_schema", "continuity_schema", "accepted_status", "style_standard", "cold_prompts", "verify_prompts", "review_evidence_required", "review_severity_values", "review_decision_required", "continuity_delta_required", "continuity_thread_required", "continuity_open_states", "continuity_closed_states"})
     _strings(story["plan_required"]); _strings(story["chapter_roots"])
+    _strings(story["style_standard"])
     _strings(story["cold_prompts"]); _strings(story["verify_prompts"])
     _strings(story["review_evidence_required"]); _strings(story["review_severity_values"])
     _strings(story["review_decision_required"]); _strings(story["continuity_delta_required"])
@@ -156,7 +184,7 @@ def validate_schema(schema: dict) -> None:
         raise ValueError("unsupported continuity thread")
     if set(story["continuity_open_states"]) != {"open", "carried"} or set(story["continuity_closed_states"]) != {"resolved", "exited"}:
         raise ValueError("unsupported continuity thread states")
-    story_lists = {"plan_required", "chapter_roots", "cold_prompts", "verify_prompts", "review_evidence_required", "review_severity_values", "review_decision_required", "continuity_delta_required", "continuity_thread_required", "continuity_open_states", "continuity_closed_states"}
+    story_lists = {"plan_required", "chapter_roots", "style_standard", "cold_prompts", "verify_prompts", "review_evidence_required", "review_severity_values", "review_decision_required", "continuity_delta_required", "continuity_thread_required", "continuity_open_states", "continuity_closed_states"}
     for key, value in story.items():
         if key.endswith(("_chapters", "_chars", "_entries", "_files", "_bytes")):
             _positive(value)
@@ -215,15 +243,19 @@ def validate_schema(schema: dict) -> None:
     for path, kind in path_types.items():
         if not isinstance(path, str) or not isinstance(kind, str) or kind not in schema["types"] or ".." in path.split("/"):
             raise ValueError("invalid path type binding")
-    git = _object(schema["git"], {"trunk", "foundation_branch", "lab_module", "actions", "modules", "ignore", "commit_required", "snapshot_required", "secret_names", "message_max_chars"})
+    git = _object(schema["git"], {"trunk", "foundation_branch", "lab_module", "remote_name", "remote_url", "actions", "modules", "ignore", "commit_required", "snapshot_required", "push_required", "secret_names", "message_max_chars"})
     if git["trunk"] == git["foundation_branch"] or not re.fullmatch(schema["naming"]["slug_pattern"], git["trunk"]) or not re.fullmatch(schema["naming"]["slug_pattern"], git["foundation_branch"]):
         raise ValueError("git trunk/foundation must be distinct slugs")
-    if git["actions"] != ["status", "init", "commit", "snapshot"]:
+    if git["remote_name"] != "origin":
+        raise ValueError("git remote name must be origin")
+    if not isinstance(git["remote_url"], str) or not re.fullmatch(r"(?:https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.git|file:///.+)", git["remote_url"]):
+        raise ValueError("git remote url must be the declared GitHub repository or a local file remote")
+    if git["actions"] != ["status", "init", "commit", "snapshot", "remote", "push"]:
         raise ValueError("unsupported git actions")
     if git["commit_required"] != ["module", "message", "author_name", "author_email"]:
         raise ValueError("unsupported git commit request")
-    if git["snapshot_required"] != ["branch"]:
-        raise ValueError("unsupported git snapshot request")
+    if git["snapshot_required"] != ["branch"] or git["push_required"] != ["branch"]:
+        raise ValueError("unsupported git snapshot or push request")
     _strings(git["ignore"]); _strings(git["secret_names"])
     _positive(git["message_max_chars"])
     modules = git["modules"]

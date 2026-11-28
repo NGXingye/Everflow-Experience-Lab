@@ -1,4 +1,5 @@
 """Exercise the public runtime CLI in disposable workspaces."""
+import hashlib
 import json
 import re
 import shutil
@@ -114,11 +115,21 @@ class WorkspaceCheckTests(unittest.TestCase):
         result = self.run_check()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def protected_sample(self) -> Path:
+        """在隔离副本给已有样本加正文指纹，避免依赖临时对照目录。"""
+        name = "experiments/reference/anchors.md"
+        path = self.root / name
+        body = path.read_text(encoding="utf-8").split("---\n", 1)[1]
+        fingerprint = hashlib.sha256(body.encode()).hexdigest()
+        self.rewrite_json("experiments/assets.json", lambda data: next(
+            row for row in data["entries"] if row["path"] == name).update(body_sha256=fingerprint))
+        return path
+
     def test_protected_change_prevents_sync(self) -> None:
         """Failed preflight leaves all files byte-identical."""
         index = self.root / "control/index.md"
         index.write_text(index.read_text(encoding="utf-8").replace("Markdown", "STALE"), encoding="utf-8")
-        sample = self.root / "experiments/E01/01_bridge.md"
+        sample = self.protected_sample()
         sample.write_text(sample.read_text(encoding="utf-8") + "未授权改动\n", encoding="utf-8")
         before = {p.relative_to(self.root): p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
         self.assert_rejected(self.run_check("--sync-indexes"), 4)
@@ -135,14 +146,48 @@ class WorkspaceCheckTests(unittest.TestCase):
 
     def test_sync_preserves_protected_files(self) -> None:
         """Mechanical synchronization never edits protected assets."""
-        names = ["sources.json", "current.json", "experiments/E01/01_bridge.md", "experiments/E01/02_afternoon.md"]
+        names = ["sources.json", "current.json", self.protected_sample().relative_to(self.root).as_posix()]
         before = {name: (self.root / name).read_bytes() for name in names}
         result = self.run_check("--sync-indexes")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(before, {name: (self.root / name).read_bytes() for name in names})
 
+    def test_revision_handoff_is_bounded_and_unit_scoped(self) -> None:
+        """A confirmed handoff survives a cold read without opening a writer action."""
+        pointer = json.loads((self.root / "current.json").read_text(encoding="utf-8"))
+        unit = pointer["unit_id"]
+        revision = dict(unit_id=unit, scope="boat scene", change="clarify the voice",
+                        acceptance="the listener can locate the speaker")
+        def _set(value: dict) -> None:
+            self.rewrite_json("current.json", lambda data: data.update(
+                stage="write", status="awaiting_user_review", entry=f"work/units/{unit}/task.md",
+                author_revision=value))
+        _set(revision)
+        payload = json.loads(self.run_check("--signal").stdout)
+        self.assertEqual(payload["code"], "author_revision_pending")
+        self.assertEqual(payload["author_revision"], revision)
+        self.assertEqual(payload["write_set"], [])
+        for invalid in (dict(unit_id="other"), dict(scope=" "), dict(change="x" * 161),
+                        dict(acceptance="line\nline"), dict(extra="unknown")):
+            _set(dict(revision, **invalid))
+            self.assert_rejected(self.run_check("--signal"), 2)
+        self.rewrite_json("current.json", lambda data: data.pop("author_revision"))
+        self.assertEqual(json.loads(self.run_check("--signal").stdout)["code"], "author_read_pending")
+
+    def test_author_read_pauses_writing(self) -> None:
+        """An author read returns the decision entry and offers no writer action."""
+        self.rewrite_json("current.json", lambda data: data.update(stage="write", status="awaiting_user_review"))
+        for flag in ("--signal", "--check-stage"):
+            result = self.run_check(flag)
+            self.assertEqual(result.returncode, 0, result.stdout)
+            payload = json.loads(result.stdout)
+            self.assertEqual(payload["code"], "author_read_pending")
+            self.assertEqual(payload["parent_actions"], [])
+            self.assertEqual(payload["write_set"], [])
+
     def test_signal_control_stage(self) -> None:
         """Control-plane pointer yields a pack, not a production write set."""
+        self.rewrite_json("current.json", lambda data: data.update(stage="control", unit_id="none", status="in_progress"))
         result = self.run_check("--signal")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         payload = json.loads(result.stdout)
@@ -166,7 +211,7 @@ class WorkspaceCheckTests(unittest.TestCase):
 
     def test_task_stage_without_unit(self) -> None:
         """A production pointer without unit_id cannot become READY."""
-        self.rewrite_json("current.json", lambda data: data.update(stage="task", status="in_progress"))
+        self.rewrite_json("current.json", lambda data: data.update(stage="task", status="in_progress", unit_id="none"))
         result = self.run_check("--check-stage")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         payload = json.loads(result.stdout)
@@ -240,7 +285,7 @@ class WorkspaceCheckTests(unittest.TestCase):
     def test_missing_or_unapproved_design_not_ready(self) -> None:
         """Catalog presence is not treated as existence or approval."""
         design, _ = self.task_fixture()
-        self.rewrite_json("design/assets.json", lambda data: data["entries"][0].update(authority="provisional"))
+        self.rewrite_json("design/assets.json", lambda data: next(row for row in data["entries"] if row["path"] == design.relative_to(self.root).as_posix()).update(authority="provisional"))
         self.assertNotEqual(json.loads(self.run_check("--signal").stdout)["result"], "PACK_READY")
         design.unlink()
         self.assertNotEqual(json.loads(self.run_check("--signal").stdout)["result"], "PACK_READY")
@@ -380,6 +425,7 @@ class WorkspaceCheckTests(unittest.TestCase):
         target.write_text("# 人物设定\n\n> 版本：v0.1.0 · 等级：L1\n> 更新：2026-09-12\n> 状态：draft\n\n---\n\n## 本级文件\n\n<!-- GENERATED_FILE_LIST:START -->\n\n<!-- GENERATED_FILE_LIST:END -->\n", encoding="utf-8")
         self.add_root_asset("canon/characters/index.md", "index", "character_index_probe")
         self.rewrite_json("registry.json", lambda data: data["indexes"].append({"path": "canon/characters/index.md", "directory": "canon/characters", "children": []}))
+        self.assertEqual(self.run_check("--sync-indexes").returncode, 0)
         result = self.run_check()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
@@ -388,6 +434,7 @@ class WorkspaceCheckTests(unittest.TestCase):
         result = self.run_check("--show-template", "setting")
         self.assertEqual(result.returncode, 0, result.stdout)
         (self.root / "canon/world.md").write_text(result.stdout, encoding="utf-8")
+        self.rewrite_json("canon/assets.json", lambda data: data.update(entries=[row for row in data["entries"] if row["path"] != "canon/world.md"]))
         self.add_root_asset("canon/world.md", "setting", "root_world_probe", "L3")
         self.assert_rejected(self.run_check(), 3)
 

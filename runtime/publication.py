@@ -10,7 +10,7 @@ from pathlib import Path
 import story_pipeline
 from contract_schema import family_regex, parse_json, read_json
 from hygiene import markdown_errors
-from durable import atomic_json, locked
+from durable import json_text, atomic_json, locked
 from catalogs import resolve
 
 
@@ -82,7 +82,7 @@ def _asset_entry(family: dict, chapter_id: str, path: str) -> dict:
 
 def _json_bytes(value: dict, maximum: int) -> bytes:
     """Encode a generated JSON object and reject its declared machine-file budget before writing."""
-    result = (json.dumps(value, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
+    result = json_text(value).encode("utf-8")
     if len(result.decode("utf-8")) > maximum:
         raise ValueError("publication_json_budget")
     return result

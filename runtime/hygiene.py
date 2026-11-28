@@ -8,7 +8,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from contract_schema import family_regex, header_pattern, read_json, render_header
+from contract_schema import validate_current, family_regex, header_pattern, read_json, render_header
 from pipeline import load_pipeline, pipeline_errors
 
 MARKERS = ("<!-- GENERATED_FILE_LIST:START -->", "<!-- GENERATED_FILE_LIST:END -->")
@@ -318,9 +318,11 @@ def check(root: Path, registry: dict, schema: dict, assets: dict, overrides: dic
         elif sum(len(texts.get(path, "")) for path in group["members"] if assets[path]["type"] not in {"prose", "candidate"}) > group["control_max_chars"]:
             errors.append(f"{name}: read group budget")
     current = read_json(root / "current.json")
-    if set(current) != set(schema["current"]["required"]) or current.get("schema") != schema["current"]["schema_value"] or current.get("status") not in schema["current"]["status_values"]:
-        errors.append("current.json: schema mismatch")
-    elif current["entry"] not in assets or current["read_group"] not in registry["read_groups"] or (current["status"] == "blocked") != (current["blocker"] is not None):
+    try:
+        validate_current(current, schema)
+    except ValueError as exc:
+        errors.append(f"current.json: {exc}")
+    if current["entry"] not in assets or current["read_group"] not in registry["read_groups"] or (current["status"] == "blocked") != (current["blocker"] is not None):
         errors.append("current.json: invalid entry or blocker")
     pipeline = load_pipeline(root, schema)
     expanded = dict(registry, managed_assets=list(assets.values()))

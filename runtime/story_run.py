@@ -3,12 +3,13 @@ from __future__ import annotations
 
 import json
 import re
+import uuid
 from pathlib import Path
 
-from catalogs import append_instance, prepare_instance
+from catalogs import append_instance, prepare_instance, resolve
 from contract_schema import header_pattern, read_json
-from durable import atomic_json, digest, locked, snapshot
-from hygiene import filled_slots, markdown_errors, safe_path
+from durable import json_text, atomic_json, digest, locked, snapshot
+from hygiene import filled_slots, markdown_errors, safe_path, template
 from publication import publish_unit, read_published_context, recover_publication
 from story_pipeline import (_plan_path, _story, _validate_plan, build_unit_review_package,
                             checkpoint_batch, compile_writer_batch, validate_review_decision)
@@ -195,6 +196,69 @@ def _commit_unit_plan(root: Path, registry: dict, schema: dict, assets: dict, pl
     return {"result": "PLAN_READY", "plan_path": relative}
 
 
+def _init_chapters(root: Path, registry: dict, schema: dict, unit: str, request: dict) -> dict:
+    """Prepare ordered empty candidate slots, preserving existing IDs on retry."""
+    if set(request) != {"unit_design_ref", "titles"}:
+        raise ValueError("chapter_init_request_shape")
+    titles = request["titles"]
+    if not isinstance(titles, list) or not 1 <= len(titles) <= schema["story"]["unit_max_chapters"]:
+        raise ValueError("chapter_init_count")
+    if any(not isinstance(t, str) or not t or t != t.strip() or t.splitlines() != [t] for t in titles):
+        raise ValueError("chapter_title_invalid")
+    family = next(row for row in registry["families"] if row["id"] == "work.unit.candidate")
+    pattern = family["path_pattern"].replace("{unit_id}", unit)
+    directory = _path(root, str(Path(pattern).parent.as_posix()))
+    with locked(root, schema):
+        assets, _ = resolve(root, registry, schema)
+        design = assets.get(request["unit_design_ref"], {})
+        if (design.get("type"), design.get("authority"), design.get("lifecycle")) != ("unit", "formal", "accepted"):
+            raise ValueError("accepted_unit_design_required")
+        existing = [name for name in assets if (root / name).parent == directory]
+        if existing and len(existing) != len(titles):
+            raise ValueError("existing_chapter_count_conflict")
+        shell = template(schema, "candidate").split("\n", 1)[1]
+        catalog_name = registry["catalogs"][family["catalog"]]
+        catalog = read_json(root / catalog_name)
+        paths = {}
+        pending = {}
+        for index, title in enumerate(titles):
+            chapter = Path(existing[index]).stem if existing else "ch_" + uuid.uuid5(uuid.NAMESPACE_URL, f"everflow/{unit}/{index}").hex
+            name = pattern.replace("{chapter_id}", chapter)
+            path = _path(root, name)
+            text = f"# {title}\n{shell}"
+            item = {"path": name, "type": "candidate", "level": family["level"], "owner": chapter,
+                    "authority": "provisional", "lifecycle": "active", "purpose": f"第{index + 1}章候选稿"}
+            if path.exists():
+                content = path.read_text(encoding="utf-8")
+                header = header_pattern(schema).match(content)
+                if not header or content[header.end():].strip() or content.splitlines()[0] != f"# {title}":
+                    raise ValueError("existing_chapter_title_or_body_conflict")
+            elif existing:
+                raise ValueError("registered_chapter_slot_missing")
+            else:
+                pending[path] = text
+            if existing:
+                if name != existing[index] or assets[name]["type"] != "candidate" or assets[name]["authority"] != "provisional":
+                    raise ValueError("existing_chapter_identity_conflict")
+            else:
+                # Validate against other domains and the accumulated catalog before writing.
+                prepare_instance(root, registry, schema, assets, item)
+                if chapter in {row["owner"] for row in assets.values()}:
+                    raise ValueError("chapter_owner_conflict")
+                catalog["entries"].append(item)
+            paths[chapter] = name
+        limit = assets[catalog_name].get("max_chars", schema["types"][assets[catalog_name]["type"]]["max_chars"])
+        if len(catalog["entries"]) > schema["domain"]["max_entries"] or len(json_text(catalog)) > limit:
+            raise ValueError("chapter_catalog_capacity")
+        for path, text in pending.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("x", encoding="utf-8", newline="\n") as stream:
+                stream.write(text)
+        if not existing:
+            atomic_json(root / catalog_name, catalog)
+    return {"result": "CHAPTER_SLOTS_READY", "chapter_order": list(paths), "chapter_paths": paths}
+
+
 def _previous(root: Path, registry: dict, schema: dict, plan: dict) -> None:
     catalog = read_json(_path(root, schema["publication"]["catalog_path"]))
     previous = plan["predecessor_unit_id"]
@@ -225,6 +289,8 @@ def dispatch(root: Path, registry: dict, schema: dict, assets: dict, current: di
         raise ValueError("story_request_object_required")
     if action == "design":
         return _design(root, registry, schema, assets, unit, request)
+    if action == "init_chapters":
+        return _init_chapters(root, registry, schema, unit, request)
     if action == "design_check":
         if set(request) != {"pack_id"}:
             raise ValueError("design_check_request_shape")
@@ -272,10 +338,12 @@ def dispatch(root: Path, registry: dict, schema: dict, assets: dict, current: di
     plan = _small(_path(root, schema["story"]["plan_path"].replace("{unit_id}", unit)), schema)
     if plan["predecessor_unit_id"] is not None:
         read_published_context(root, registry, schema, plan["predecessor_unit_id"])
-    if action == "writer":
+    if action in {"writer", "trial_writer"}:
         if set(request) != {"batch_index"}:
             raise ValueError("writer_request_shape")
         batch = request["batch_index"]
+        if action == "trial_writer":
+            return compile_writer_batch(root, actors, schema, unit, batch, trial=True)
         pack = compile_writer_batch(root, actors, schema, unit, batch)
         record = _guard_start(root, schema, unit, str(batch), [plan["chapter_paths"][chapter] for chapter in plan["batch_groups"][batch]])
         return dict(pack, pack_id=record["pack_id"])

@@ -85,6 +85,34 @@ class GitRunTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "foundation_branch_read_only"):
             dispatch(self.root, self.schema, "commit", {"module": "lab", "message": "Framework is a copy only.", **self.author})
 
+    def test_remote_and_push_follow_schema_url(self) -> None:
+        """Origin and push use the schema address; another URL or a dirty tree is refused."""
+        bare = Path(self.temp.name) / "origin.git"
+        subprocess.run(["git", "init", "--bare", str(bare)], check=True, capture_output=True, text=True)
+        self.schema["git"]["remote_url"] = bare.resolve().as_uri()
+        (self.root / "control/schema.json").write_text(json.dumps(self.schema, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        self.action("init")
+        self.action("commit", {"module": "lab", "message": "Record a local baseline.", **self.author})
+        self.action("snapshot", {"branch": "framework"})
+        bound = self.action("remote")
+        self.assertEqual(bound["url"], self.schema["git"]["remote_url"])
+        self.assertFalse(self.action("remote")["created"])
+        self.assertTrue(self.action("status")["remote_matches"])
+        pushed = self.action("push", {"branch": "main"})
+        self.assertEqual(pushed["result"], "GIT_PUSHED")
+        self.action("push", {"branch": "framework"})
+        heads = subprocess.run(["git", "ls-remote", "--heads", str(bare)], cwd=self.root, capture_output=True, text=True, check=True)
+        self.assertIn("refs/heads/main", heads.stdout)
+        self.assertIn("refs/heads/framework", heads.stdout)
+        self.schema["git"]["remote_url"] = "https://github.com/NGXingye/Everflow-Experience-Lab.git"
+        (self.root / "control/schema.json").write_text(json.dumps(self.schema, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        self.action("remote", None, False)
+        self.action("push", {"branch": "other"}, False)
+        (self.root / "README.md").write_text((self.root / "README.md").read_text(encoding="utf-8") + "\n", encoding="utf-8")
+        self.schema["git"]["remote_url"] = bare.resolve().as_uri()
+        (self.root / "control/schema.json").write_text(json.dumps(self.schema, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        self.action("push", {"branch": "main"}, False)
+
 
 if __name__ == "__main__":
     unittest.main()

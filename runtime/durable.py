@@ -15,14 +15,19 @@ def digest(value: bytes) -> str:
     return hashlib.sha256(value).hexdigest()
 
 
+def json_text(data: dict, *, pretty: bool = False) -> str:
+    """统一资产清单的落盘格式与容量计算。"""
+    indent = 2 if pretty or data.get("schema") == "experience_lab.assets.v1" else None
+    return json.dumps(data, ensure_ascii=False, sort_keys=True, indent=indent) + "\n"
+
+
 def atomic_json(path: Path, data: dict) -> None:
     """Replace one JSON record atomically; no multi-file transaction is implied."""
     path.parent.mkdir(parents=True, exist_ok=True)
     descriptor, temporary = tempfile.mkstemp(prefix=".commit_", dir=path.parent)
     try:
         with os.fdopen(descriptor, "w", encoding="utf-8", newline="\n") as stream:
-            json.dump(data, stream, ensure_ascii=False, sort_keys=True)
-            stream.write("\n")
+            stream.write(json_text(data, pretty=path.name == "current.json"))
             stream.flush()
             os.fsync(stream.fileno())
         os.replace(temporary, path)

@@ -1,4 +1,4 @@
-"""Bounded git gate: classified module commits, trunk vs snapshot branch, never config or push."""
+"""Bounded git gate: classified commits, schema origin, and non-forced branch push."""
 from __future__ import annotations
 
 import os
@@ -119,11 +119,31 @@ def _porcelain(root: Path) -> list[str]:
     return names
 
 
+def _remote_url(spec: dict) -> str:
+    """Accept only the schema remote; callers cannot substitute another address."""
+    url = spec["remote_url"]
+    if not isinstance(url, str) or not re.fullmatch(r"(?:https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.git|file:///.+)", url):
+        raise ValueError("git_remote_url_invalid")
+    return url
+
+
+def _remote_actual(root: Path, name: str) -> str | None:
+    listed = _git(root, ["remote"])
+    _require_ok(listed, "git_remote_unreadable")
+    if name not in listed.stdout.split():
+        return None
+    current = _git(root, ["remote", "get-url", name])
+    _require_ok(current, "git_remote_unreadable")
+    return current.stdout.strip()
+
+
 def _status(root: Path, schema: dict) -> dict:
     spec = schema["git"]
+    expected = _remote_url(spec)
     if not _initialized(root):
         return {"result": "GIT_STATUS", "initialized": False, "branch": None, "trunk": spec["trunk"],
-                "foundation_branch": spec["foundation_branch"], "modules": {}, "current_write": False}
+                "foundation_branch": spec["foundation_branch"], "remote_name": spec["remote_name"],
+                "remote_url": expected, "remote_matches": False, "modules": {}, "current_write": False}
     branch = None
     try:
         branch = _branch(root)
@@ -135,8 +155,10 @@ def _status(root: Path, schema: dict) -> dict:
     modules = {}
     for name, item in spec["modules"].items():
         modules[name] = "dirty" if any(_in_module(path, item["paths"]) for path in dirty) else "clean"
+    actual = _remote_actual(root, spec["remote_name"])
     return {"result": "GIT_STATUS", "initialized": True, "branch": branch, "trunk": spec["trunk"],
-            "foundation_branch": spec["foundation_branch"], "modules": modules, "current_write": False}
+            "foundation_branch": spec["foundation_branch"], "remote_name": spec["remote_name"],
+            "remote_url": expected, "remote_matches": actual == expected, "modules": modules, "current_write": False}
 
 
 def _init(root: Path, schema: dict) -> dict:
@@ -223,8 +245,52 @@ def _snapshot(root: Path, schema: dict, request: dict) -> dict:
             "checkout": current.stdout.strip(), "current_write": False}
 
 
+def _bind_remote(root: Path, schema: dict) -> dict:
+    """Point origin at the schema URL. Identity settings are never written."""
+    if not _initialized(root):
+        raise ValueError("git_not_initialized")
+    spec = schema["git"]
+    name, url = spec["remote_name"], _remote_url(spec)
+    if name != "origin":
+        raise ValueError("git_remote_name_invalid")
+    actual = _remote_actual(root, name)
+    with locked(root, schema):
+        if actual is None:
+            added = _git(root, ["remote", "add", name, url])
+            _require_ok(added, "git_remote_add_failed")
+            created = True
+        elif actual != url:
+            raise ValueError("git_remote_url_mismatch")
+        else:
+            created = False
+    return {"result": "GIT_REMOTE_READY", "remote": name, "url": url, "created": created, "current_write": False}
+
+
+def _push(root: Path, schema: dict, request: dict) -> dict:
+    """Push one allowed branch to the schema origin without force or history rewrite."""
+    spec = schema["git"]
+    if set(request) != set(spec["push_required"]):
+        raise ValueError("git_push_request_shape")
+    branch = request["branch"]
+    if branch not in {spec["trunk"], spec["foundation_branch"]}:
+        raise ValueError("git_push_branch_not_allowed")
+    if not _initialized(root):
+        raise ValueError("git_not_initialized")
+    exists = _git(root, ["show-ref", "--verify", "--quiet", f"refs/heads/{branch}"])
+    if exists.returncode != 0:
+        raise ValueError("git_push_branch_missing")
+    if _remote_actual(root, spec["remote_name"]) != _remote_url(spec):
+        raise ValueError("git_remote_not_bound")
+    if branch == _branch(root) and _porcelain(root):
+        raise ValueError("git_push_refused_dirty_worktree")
+    with locked(root, schema):
+        pushed = _git(root, ["push", "--set-upstream", spec["remote_name"], f"{branch}:{branch}"])
+        _require_ok(pushed, "git_push_failed")
+    return {"result": "GIT_PUSHED", "remote": spec["remote_name"], "branch": branch, "url": spec["remote_url"], "current_write": False}
+
+
 def dispatch(root: Path, schema: dict, action: str, request: dict) -> dict:
-    """Run one parent git operation; never writes current, config, remotes or history rewrites."""
+    """Run one parent git operation; never writes current, user identity, or rewritten history."""
     if action not in schema["git"]["actions"]:
         raise ValueError("git_action_invalid")
     if not isinstance(request, dict):
@@ -239,4 +305,10 @@ def dispatch(root: Path, schema: dict, action: str, request: dict) -> dict:
         return _init(root, schema)
     if action == "commit":
         return _commit(root, schema, request)
+    if action == "remote":
+        if request:
+            raise ValueError("git_remote_request_must_be_empty")
+        return _bind_remote(root, schema)
+    if action == "push":
+        return _push(root, schema, request)
     return _snapshot(root, schema, request)

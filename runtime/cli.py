@@ -9,7 +9,7 @@ import tempfile
 from pathlib import Path
 
 from catalogs import resolve
-from contract_schema import parse_json, read_json, validate_registry, validate_schema
+from contract_schema import validate_current, parse_json, read_json, validate_registry, validate_schema
 from durable import snapshot
 from hygiene import check, index_proposals, safe_path, template
 from pipeline import load_pipeline, pipeline_errors
@@ -37,8 +37,7 @@ def load(root: Path) -> tuple[dict, dict, dict, dict, dict]:
         raise RuntimeError("; ".join(issues))
     assets, _ = resolve(root, registry, schema)
     current = read_json(root / "current.json")
-    if set(current) != set(schema["current"]["required"]) or current.get("schema") != schema["current"]["schema_value"] or current.get("status") not in schema["current"]["status_values"]:
-        raise ValueError("current schema mismatch")
+    validate_current(current, schema)
     if (current["status"] == "blocked") != (current["blocker"] is not None):
         raise ValueError("current blocker/status mismatch")
     pipeline = load_pipeline(root, schema)
@@ -109,11 +108,11 @@ def main() -> int:
     parser.add_argument("--request-json", help="bounded parent-controlled JSON object; writer never fills these fields")
     parser.add_argument("--pack-id", help="exact identity returned by prepare; required for submit/apply")
     args = parser.parse_args()
-    writing = args.sync_indexes or args.prepare or args.submit or args.apply or bool(args.story_action) or args.git_action in {"init", "commit", "snapshot"}
+    writing = args.sync_indexes or args.prepare or args.submit or args.apply or bool(args.story_action) or args.git_action in {"init", "commit", "snapshot", "remote", "push"}
     try:
         registry, schema, assets, current, pipeline = load(ROOT)
         if args.git_action:
-            if args.git_action in {"commit", "snapshot"}:
+            if args.git_action in {"commit", "snapshot", "push"}:
                 if args.request_json is None or len(args.request_json.encode()) > schema["story"]["process_max_bytes"]:
                     raise ValueError("bounded explicit request JSON required")
                 request = parse_json(args.request_json)
@@ -126,6 +125,20 @@ def main() -> int:
             payload = git_dispatch(ROOT, schema, args.git_action, request)
             print(json.dumps(payload, ensure_ascii=False, indent=2))
             return 0
+        if args.story_action or args.signal or args.check_stage or args.prepare or args.apply or args.submit:
+            # 在读对照只能随所属单元停留在写作阶段。
+            base = ROOT / "experiments"
+            manifests = {ROOT / name for name in assets
+                         if Path(name).match("experiments/*/comparison.json")}
+            manifests.update(base.glob("*/comparison.json"))
+            for manifest in sorted(manifests):
+                if not safe_path(ROOT, manifest.relative_to(ROOT).as_posix()) or not manifest.is_file():
+                    raise ValueError(f"comparison missing or unsafe: {manifest.parent.name}")
+                comparison = read_json(manifest)
+                if comparison.get("schema") != "story.comparison.v1" or not comparison.get("unit_id"):
+                    raise ValueError(f"invalid comparison: {manifest.parent.name}")
+                if current["stage"] != "write" or current["unit_id"] != comparison["unit_id"]:
+                    raise ValueError(f"先结清对照 {manifest.parent.name} 并记录作品去向，再切换阶段或单元")
         if args.story_action:
             if args.request_json is None or len(args.request_json.encode()) > schema["story"]["process_max_bytes"]:
                 raise ValueError("bounded explicit request JSON required")
@@ -158,6 +171,12 @@ def main() -> int:
                 raise ValueError("not a production stage; zero pointer writes")
             payload = act(ROOT, schema, assets, current, "submit" if args.submit else "apply", args.pack_id)
         elif args.signal or args.check_stage:
+            if current["stage"] == "write" and current["status"] == "awaiting_user_review":
+                print(json.dumps({"result": "NEEDS_INPUT", "code": "author_revision_pending" if current.get("author_revision") else "author_read_pending",
+                                  "author_revision": current.get("author_revision"),
+                                  "entry": current["entry"], "next_action": current["next_action"],
+                                  "parent_actions": [], "write_set": []}, ensure_ascii=False))
+                return 0
             if current["stage"] not in {"task", schema["pipeline"]["control_stage"]}:
                 print(json.dumps({"result": "NEEDS_INPUT", "code": "story_operation_required", "stage": current["stage"], "unit_id": current["unit_id"], "parent_actions": [key for key, stages in schema["execution"]["action_stages"].items() if current["stage"] in stages], "write_set": []}, ensure_ascii=False))
                 return 0

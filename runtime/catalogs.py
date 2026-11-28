@@ -1,11 +1,10 @@
 """Resolve bounded domain catalogs; root routing does not grow with content instances."""
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 from contract_schema import read_json
-from durable import atomic_json
+from durable import json_text, atomic_json
 
 
 def resolve(root: Path, registry: dict, schema: dict, domains: set[str] | None = None) -> tuple[dict, list[str]]:
@@ -72,7 +71,7 @@ def prepare_instance(root: Path, registry: dict, schema: dict, assets: dict, ite
     if len(data["entries"]) >= schema["domain"]["max_entries"]:
         raise ValueError(f"catalog cap: {catalog_name}; split, return or stop")
     updated = dict(data, entries=[*data["entries"], item])
-    encoded = json.dumps(updated, ensure_ascii=False, sort_keys=True) + "\n"
+    encoded = json_text(updated)
     limit = assets[catalog_name].get("max_chars", schema["types"][assets[catalog_name]["type"]]["max_chars"])
     if len(encoded) > limit:
         raise ValueError(f"{catalog_name}: character limit")

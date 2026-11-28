@@ -225,7 +225,7 @@ def _entry_context(root: Path, registry: dict, schema: dict, plan: dict) -> list
     return [{"chapter_id": entry["chapter_id"], "hash": digest, "tail": text[-schema["story"]["tail_chars"]:]}]
 
 
-def compile_writer_batch(root: Path, registry: dict, schema: dict, unit_id: str, batch_index: int) -> dict:
+def compile_writer_batch(root: Path, registry: dict, schema: dict, unit_id: str, batch_index: int, *, trial: bool = False) -> dict:
     """Compile a bounded consecutive batch, with hashes locking its already-completed prefix."""
     plan = _load_plan(root, schema, unit_id, registry)
     _validate_plan(root, schema, registry, plan)
@@ -247,7 +247,7 @@ def compile_writer_batch(root: Path, registry: dict, schema: dict, unit_id: str,
         continuity.append({"path": name, "hash": digest, "content": text})
     volume, volume_hash = _read(root, plan["volume_ref"])
     design, design_hash = _read(root, plan["unit_design_ref"])
-    completed = _checkpoint(root, registry, schema, plan, batch_index, False)
+    completed = [] if trial else _checkpoint(root, registry, schema, plan, batch_index, False)
     for chapter in chapters[:len(completed)]:
         text, digest = _read(root, plan["chapter_paths"][chapter])
         prefix.append({"chapter_id": chapter, "hash": digest, "tail": text[-schema["story"]["tail_chars"]:]})
@@ -257,14 +257,20 @@ def compile_writer_batch(root: Path, registry: dict, schema: dict, unit_id: str,
             continue
         name = plan["chapter_paths"][chapter]
         existing, existing_hash, body = _chapter(root, registry, schema, name, False)
+        if trial:
+            beats.append({"chapter_id": chapter, "title": existing.splitlines()[0].removeprefix("# ")})
+            continue
         if body.strip():
             raise ValueError("batch_chapter_already_completed:checkpoint_required")
         beats.append({"chapter_id": chapter, "path": name, "existing_hash": existing_hash, "immutable_prefix": existing})
     pack = {"result": "PACK_READY", "role": "writer", "unit_id": unit_id, "batch_index": batch_index,
             "writer_id": plan["writer_id"], "unit_outline": {"path": plan["unit_design_ref"], "hash": design_hash, "content": design},
+            "style_standard": schema["story"]["style_standard"],
             "volume_route": {"path": plan["volume_ref"], "hash": volume_hash, "content": volume},
             "chapters": beats, "completed_prefix": prefix, "batch_completed": completed, "continuity": continuity, "entry_context": _entry_context(root, registry, schema, plan),
             "boundary": "Complete every listed chapter consecutively in this batch. Checkpoints record progress only; do not request per-chapter approval."}
+    if trial:
+        pack.update(role="trial_writer", write_set=[], boundary="仅在答复中交付本批试写。依次按章名写作，只消费本包，候选文件与检查点由生产流程管理。")
     if len(json.dumps(pack, ensure_ascii=False)) > _setting(_story(schema), "writer_pack_chars"):
         raise ValueError("pack_budget_exceeded")
     return pack
@@ -314,7 +320,7 @@ def build_unit_review_package(root: Path, registry: dict, schema: dict, unit_id:
     continuity = [{"path": p, "hash": _read(root, p)[1], "content": _read(root, p)[0]} for p in plan["continuity_read_set"]]
     package = {"result": "REVIEW_READY", "unit_id": unit_id, "reviewer_id": plan["reviewer_id"], "writer_id": plan["writer_id"], "body_hash": body_hash, "design_hash": design_hash,
             "cold_read": {"chapters": chapters, "entry_context": _entry_context(root, registry, schema, plan), "prompts": list(_setting(_story(schema), "cold_prompts"))},
-            "verify_read": {"body_hash": body_hash, "chapter_hashes": [{"chapter_id": row["chapter_id"], "hash": row["hash"]} for row in chapters], "unit_design": {"hash": design_hash, "content": design}, "continuity": continuity, "prompts": list(_setting(_story(schema), "verify_prompts"))}}
+            "verify_read": {"style_standard": schema["story"]["style_standard"], "body_hash": body_hash, "chapter_hashes": [{"chapter_id": row["chapter_id"], "hash": row["hash"]} for row in chapters], "unit_design": {"hash": design_hash, "content": design}, "continuity": continuity, "prompts": list(_setting(_story(schema), "verify_prompts"))}}
     if max(len(json.dumps(package["cold_read"], ensure_ascii=False)), len(json.dumps(package["verify_read"], ensure_ascii=False))) > _setting(_story(schema), "review_pack_chars"):
         raise ValueError("review_pack_budget_exceeded")
     return package

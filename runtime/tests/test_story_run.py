@@ -65,6 +65,7 @@ class StoryRunTests(unittest.TestCase):
         """Register a fixture in its own domain rather than growing root instance lists."""
         path = name.split("/")[0] + "/assets.json"
         catalog = read_json(self.root / path)
+        catalog["entries"] = [entry for entry in catalog["entries"] if entry["path"] != name]
         catalog["entries"].append({"path": name, "type": kind, "level": level, "owner": name.replace("/", "_"),
                                    "authority": authority, "lifecycle": lifecycle, "purpose": "neutral test fixture"})
         self.write(path, json.dumps(catalog, ensure_ascii=False))
@@ -100,6 +101,34 @@ class StoryRunTests(unittest.TestCase):
         else:
             self.assertNotEqual(result.returncode, 0, result.stdout)
         return json.loads(result.stdout)
+
+    def test_trial_replays_locked_batch_without_exposing_answer(self) -> None:
+        """Compare pack inputs and keep completed text and mutation authority out of the trial."""
+        original = self.draft_unit()
+        trial = self.action("trial_writer", {"batch_index": 0})
+        for key in ("unit_outline", "volume_route", "continuity", "entry_context", "style_standard"):
+            self.assertEqual(original[key], trial[key])
+        self.assertEqual(trial["write_set"], [])
+        self.assertNotIn("pack_id", trial)
+        self.assertEqual([row["chapter_id"] for row in trial["chapters"]], self.order)
+        self.assertTrue(all(set(row) == {"chapter_id", "title"} for row in trial["chapters"]))
+        self.set_stage("review", self.plan["unit_id"])
+        cold = self.action("cold", {})
+        self.assertNotIn("style_standard", cold)
+        verify = self.action("verify", {"body_hash": cold["body_hash"], "cold_observations": ["first impression"]})
+        self.assertEqual(verify["style_standard"], trial["style_standard"])
+
+    def test_init_chapters_reuses_ids_and_refuses_conflicting_titles(self) -> None:
+        """Exercise fresh slots and retries through the public CLI."""
+        self.set_stage("unit_design", "fresh_slots")
+        request = {"unit_design_ref": self.plan["unit_design_ref"], "titles": ["Arrival", "Departure"]}
+        slots = self.action("init_chapters", request)
+        self.assertEqual(len(set(slots["chapter_order"])), 2)
+        self.assertEqual(slots, self.action("init_chapters", request))
+        self.action("init_chapters", dict(request, titles=["Other", "Departure"]), False)
+        for chapter, title in zip(slots["chapter_order"], request["titles"]):
+            path = self.root / slots["chapter_paths"][chapter]
+            self.assertEqual(path.read_text(encoding="utf-8").splitlines()[0], "# " + title)
 
     def draft_unit(self) -> dict:
         """Produce one whole neutral batch without any per-chapter user handoff."""
@@ -174,7 +203,7 @@ class StoryRunTests(unittest.TestCase):
     def test_design_has_full_outline_inputs_and_content_only_gate(self) -> None:
         """Unit design comes from the approved promise, longline and volume, with six slots."""
         catalog = read_json(self.root / "design/assets.json")
-        next(row for row in catalog["entries"] if row["type"] == "unit")["authority"] = "provisional"
+        next(row for row in catalog["entries"] if row["path"] == "design/units/unit_a.md")["authority"] = "provisional"
         self.write("design/assets.json", json.dumps(catalog))
         self.write("design/units/unit_a.md", template(self.schema, "unit"))
         pack = self.action("design", {"read_set": ["core/promise.md", "design/route.md", "design/volumes/volume_a.md"],

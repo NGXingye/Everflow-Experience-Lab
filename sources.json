@@ -18,6 +18,7 @@
     {"id":"S06","path":"D:/Everflow Narrative Engine/02_ip_bible/traditional_culture_layer.md","sha256":"8dc50387849ccfad53e868b99552c8269ea5449894f3634dfa9517ba17b1929b","use":"术数与历史方向；原卷次不作为实验排期"},
     {"id":"S07","path":"D:/Everflow Narrative Engine/02_ip_bible/characters/core_team/00_林尽弦_主角.md","sha256":"fd392abd60154d291d843e6e8284ffcd1a7cefb95fb1bcc129b81f697dc86a06","use":"主角最小身份与动作"},
     {"id":"S08","path":"D:/Everflow Narrative Engine/05_chapters/units/INS002/C001.md","sha256":"63e0d8b23016649cda25966f6fd339a61939df6084473205f71d1b5e9ce3db02","use":"仅开头160行体验参照"},
-    {"id":"S09","path":"D:/Everflow Narrative Engine/05_chapters/units/INS002/C003.md","sha256":"dc305cec6b7d7f210e3958e4c6e8bc3502efed0982b0a81b47bf32d1e893500e","use":"仅末尾130行体验参照"}
+    {"id":"S09","path":"D:/Everflow Narrative Engine/05_chapters/units/INS002/C003.md","sha256":"dc305cec6b7d7f210e3958e4c6e8bc3502efed0982b0a81b47bf32d1e893500e","use":"仅末尾130行体验参照"},
+    {"id": "S10", "path": "references/prose/我不是戏神.txt", "sha256": "731f4fe0c57c8c06c5bd8dd906d8436656d9bc75b35dc40cc3360cede3fdbea2", "use": "2026-11-28 登记。文笔分析原件；按技法记录定位场景。"}
   ]
 }
